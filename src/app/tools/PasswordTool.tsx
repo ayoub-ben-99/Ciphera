@@ -33,6 +33,8 @@ export function PasswordTool() {
     symbols: true,
   });
   const [password, setPassword] = useState("");
+  const [copied, setCopied] = useState(false);
+  const copiedRef = useRef<HTMLSpanElement>(null);
   const [notice, setNotice] = useState<keyof UIStrings | null>(null);
   const [generatedEntropy, setGeneratedEntropy] = useState<number | null>(null);
   useEffect(() => {
@@ -48,6 +50,21 @@ export function PasswordTool() {
       { scale: 1, duration: 0.55, ease: "elastic.out(1, .65)" },
     );
   }, [password]);
+  useEffect(() => {
+    if (!copied) return;
+    if (
+      copiedRef.current &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      gsap.fromTo(
+        copiedRef.current,
+        { opacity: 0, y: 8, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.4)" },
+      );
+    }
+    const timer = window.setTimeout(() => setCopied(false), 2200);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
   function generate() {
     const selected = groups.filter((id) => options[id]);
     if (!selected.length) {
@@ -63,12 +80,15 @@ export function PasswordTool() {
       const j = randomIndex(i + 1);
       [result[i], result[j]] = [result[j], result[i]];
     }
+    setCopied(false);
     setPassword(result.join(""));
     setGeneratedEntropy(length * Math.log2(pool.length));
     setNotice("generatedNotice");
   }
   async function copy() {
-    setNotice(await copyText(password));
+    const result = await copyText(password);
+    setNotice(result);
+    setCopied(result === "copied");
   }
   const strength =
     generatedEntropy === null
@@ -105,7 +125,30 @@ export function PasswordTool() {
                 <span>{t.localOnly}</span>
               </div>
             </div>
-            <div className="password-output mb-7 rounded-[18px] border border-[#e9e9e9] bg-[#f5f5f5] p-5">
+            <div className="password-output relative mb-7 rounded-[18px] border border-[#e9e9e9] bg-[#f5f5f5] p-5">
+              {copied && (
+                <span
+                  ref={copiedRef}
+                  role="status"
+                  className="absolute end-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-neutral-900 px-3 py-2 text-xs font-semibold text-white shadow-lg"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    className="size-4"
+                  >
+                    <path
+                      d="m3 8 3 3 7-7"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  {t.copied}
+                </span>
+              )}
               <div className="output-label flex items-center gap-2 text-xs text-neutral-500">
                 <span
                   className={`size-[7px] rounded-full ${password ? "bg-[#404040]" : "bg-neutral-300"}`}
@@ -170,18 +213,33 @@ export function PasswordTool() {
                 <strong>{length}</strong> {t.characters}
               </span>
             </div>
-            <input
-              id="length"
-              className="mt-5 h-6 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-neutral-200 [&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-neutral-900 [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-neutral-200 [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-neutral-900"
-              type="range"
-              min="8"
-              max="64"
-              value={length}
-              onChange={(e) => setLength(Number(e.target.value))}
-            />
+            <div
+              className="relative mt-5 flex h-6 items-center"
+              dir={lang === "ar" ? "rtl" : "ltr"}
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-2.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+              >
+                <div
+                  className="absolute inset-y-0 start-0 rounded-full bg-neutral-900"
+                  style={{ width: `${((length - 8) / 56) * 100}%` }}
+                />
+              </div>
+              <input
+                id="length"
+                dir={lang === "ar" ? "rtl" : "ltr"}
+                className="relative h-6 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-neutral-900 [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:bg-transparent [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-neutral-900"
+                type="range"
+                min="8"
+                max="64"
+                value={length}
+                onChange={(e) => setLength(Number(e.target.value))}
+              />
+            </div>
             <div
               className="range-labels flex justify-between font-mono text-xs text-neutral-500"
-              dir="ltr"
+              dir={lang === "ar" ? "rtl" : "ltr"}
             >
               <span>8</span>
               <span>64</span>
@@ -204,7 +262,7 @@ export function PasswordTool() {
             <div className="options-grid grid gap-2 min-[360px]:grid-cols-2">
               {groups.map((id) => (
                 <label
-                  className={`option group relative flex min-h-[55px] cursor-pointer items-center gap-2.5 rounded-[14px] border px-3 py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-neutral-900 ${options[id] ? "border-[#bdbdbd] bg-[#f7f7f7]" : "border-neutral-200 bg-white"}`}
+                  className={`option group relative flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-neutral-900 motion-reduce:transition-none ${options[id] ? "bg-neutral-100" : "bg-neutral-50 hover:bg-neutral-100"}`}
                   key={id}
                 >
                   <input
@@ -215,7 +273,7 @@ export function PasswordTool() {
                       setOptions({ ...options, [id]: e.target.checked })
                     }
                   />
-                  <span className="option-name flex flex-col gap-0.5 text-xs font-semibold leading-snug [&_small]:font-mono [&_small]:text-[11px] [&_small]:font-normal [&_small]:text-neutral-500">
+                  <span className="option-name flex flex-col gap-1 text-[13px] font-semibold leading-snug [&_small]:font-mono [&_small]:text-[11px] [&_small]:font-normal [&_small]:text-neutral-500">
                     {t[id]}
                     <small dir="ltr">
                       {
@@ -229,7 +287,7 @@ export function PasswordTool() {
                     </small>
                   </span>
                   <span
-                    className="option-check ms-auto grid size-[21px] place-items-center rounded-full border border-neutral-300 bg-white text-transparent group-has-checked:border-[#262626] group-has-checked:bg-[#262626] group-has-checked:text-white [&_svg]:w-[13px]"
+                    className="option-check ms-auto grid size-6 shrink-0 place-items-center rounded-full bg-neutral-200 text-transparent transition-colors group-has-checked:bg-neutral-900 group-has-checked:text-white motion-reduce:transition-none [&_svg]:w-3.5"
                     aria-hidden="true"
                   >
                     <svg viewBox="0 0 16 16" fill="none">
