@@ -1,2 +1,2 @@
-import {PasswordTool} from '../tools/Tools';
-export default function Page(){return <PasswordTool/>}
+import { redirect } from 'next/navigation';
+export default function Page() { redirect('/'); }
