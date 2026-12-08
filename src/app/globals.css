@@ -1,57 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @theme {
-  --color-background: #f9f9f8;
-  --color-surface: #fff;
-  --color-primary: #44403b;
-  --color-accent: #0a59d2;
-}
-:root {
-  color-scheme: light;
-  --background: #f9f9f8;
-  --surface: #fff;
-  --border: #e5e5e5;
-  --text: #292524;
-  --muted: #6e6861;
-  --accent: #0a59d2;
-}
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-}
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--text);
-  font-family: Inter, "Noto Sans Arabic", sans-serif;
-}
-button,
-input,
-textarea {
-  font: inherit;
-}
-button,
-a {
-  cursor: pointer;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *:before,
-  *:after {
-    transition: none !important;
-    animation: none !important;
-  }
+  --color-background: #f9f9f9;
+  --color-primary: #444444;
+  --color-accent: #111111;
+  --font-sans: Inter, "Noto Sans Arabic", sans-serif;
 }

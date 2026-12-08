@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Icon } from "./Icon";
-import { Shell, useIntro, useLang, copyText } from "./shared";
-import type { T } from "./translations";
+import { Shell, useIntro, copyText } from "./shared";
+import { useLang, type UIStrings } from "../../i18n/LocaleProvider";
 
 const chars = {
   upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -33,7 +33,7 @@ export function PasswordTool() {
     symbols: true,
   });
   const [password, setPassword] = useState("");
-  const [notice, setNotice] = useState<keyof T | null>(null);
+  const [notice, setNotice] = useState<keyof UIStrings | null>(null);
   const [generatedEntropy, setGeneratedEntropy] = useState<number | null>(null);
   useEffect(() => {
     if (
@@ -80,35 +80,51 @@ export function PasswordTool() {
           : 1;
   return (
     <Shell active="password" lang={lang} t={t} change={change}>
-      <div className="page password-page" ref={root}>
-        <div className="page-heading reveal">
-          <span className="eyebrow">01 / {t.password}</span>
+      <div
+        className="page password-page mx-auto w-[calc(100%-40px)] max-w-[1120px] py-11 sm:w-[calc(100%-56px)] sm:py-16 lg:pt-[76px] lg:pb-24"
+        ref={root}
+      >
+        <div className="page-heading reveal mb-9 max-w-[690px] [&_h1]:my-3 [&_h1]:text-[32px] [&_h1]:font-normal [&_h1]:leading-snug [&_h1]:tracking-tight sm:[&_h1]:text-5xl [&_p]:text-[15px] [&_p]:leading-relaxed [&_p]:text-neutral-500">
+          <span className="eyebrow text-[11px] font-semibold tracking-wider text-neutral-500">
+            01 / {t.password}
+          </span>
           <h1>{t.introPass}</h1>
           <p>{t.passDesc}</p>
         </div>
-        <div className="password-layout">
-          <section className="panel generator reveal">
-            <div className="generator-top">
+        <div className="password-layout mx-auto max-w-[720px]">
+          <section className="panel generator reveal rounded-3xl border border-neutral-200 bg-white px-5 pt-6 pb-5 shadow-sm sm:px-8 sm:pt-8">
+            <div className="generator-top mb-5 flex items-center justify-between gap-4 [&_h2]:text-xl [&_h2]:font-semibold">
               <div>
-                <span className="generator-overline">{t.generator}</span>
+                <span className="generator-overline mb-1 block text-xs text-neutral-500">
+                  {t.generator}
+                </span>
                 <h2>{t.generated}</h2>
               </div>
-              <div className="secure-badge">
+              <div className="secure-badge inline-flex items-center gap-1.5 rounded-full bg-[#f1f1f1] px-3 py-2 text-[11px] font-semibold text-[#404040] max-sm:[&_span]:hidden">
                 <Icon name="shield" />
                 <span>{t.localOnly}</span>
               </div>
             </div>
-            <div className="password-output">
-              <div className="output-label">
-                <span className={`status-dot ${password ? "is-ready" : ""}`} />
+            <div className="password-output mb-7 rounded-[18px] border border-[#e9e9e9] bg-[#f5f5f5] p-5">
+              <div className="output-label flex items-center gap-2 text-xs text-neutral-500">
+                <span
+                  className={`size-[7px] rounded-full ${password ? "bg-[#404040]" : "bg-neutral-300"}`}
+                />
                 {password ? t.ready : t.waiting}
               </div>
-              <div className="output-main">
-                <output dir="ltr" className={!password ? "placeholder" : ""}>
+              <div className="output-main my-4 flex items-center justify-between gap-3 [&_output]:min-w-0 [&_output]:break-all [&_output]:font-mono [&_output]:text-base sm:[&_output]:text-xl">
+                <output
+                  dir="ltr"
+                  className={
+                    !password
+                      ? "text-neutral-400 tracking-widest"
+                      : "text-neutral-800"
+                  }
+                >
                   {password || "•••• •••• •••• ••••"}
                 </output>
                 <button
-                  className="copy-button"
+                  className="copy-button inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 text-xs font-semibold transition hover:bg-neutral-100 max-sm:[&_span]:hidden motion-reduce:transition-none"
                   onClick={copy}
                   disabled={!password}
                   aria-label={t.copy}
@@ -118,15 +134,13 @@ export function PasswordTool() {
                   <span>{t.copy}</span>
                 </button>
               </div>
-              <div className="strength-row">
+              <div className="strength-row flex items-center gap-2.5 border-t border-[#e3e3e3] pt-3 text-[11px] text-neutral-500 [&_strong]:ms-auto [&_strong]:font-semibold [&_strong]:text-neutral-600">
                 <span>{t.strength}</span>
-                <div className="strength-bars" aria-hidden="true">
+                <div className="strength-bars flex gap-1" aria-hidden="true">
                   {[1, 2, 3].map((n) => (
                     <i
                       key={n}
-                      className={
-                        n <= strength ? `filled level-${strength}` : ""
-                      }
+                      className={`h-1 w-4 sm:w-[22px] rounded-full ${n > strength ? "bg-[#dedede]" : strength === 3 ? "bg-[#333333]" : strength === 2 ? "bg-[#666666]" : "bg-[#999999]"}`}
                     />
                   ))}
                 </div>
@@ -141,60 +155,67 @@ export function PasswordTool() {
                 </strong>
               </div>
             </div>
-            <div className="settings-heading">
+            <div className="settings-heading mb-5 flex items-center justify-between gap-3 [&_h3]:text-[15px] [&_h3]:font-semibold [&_p]:mt-1 [&_p]:text-xs [&_p]:text-neutral-500">
               <div>
                 <h3>{t.settings}</h3>
                 <p>{t.settingsDesc}</p>
               </div>
-              <div className="settings-icon">
+              <div className="settings-icon grid size-[38px] place-items-center rounded-full bg-neutral-100 text-neutral-500">
                 <Icon name="refresh" />
               </div>
             </div>
-            <div className="length-heading">
+            <div className="length-heading flex items-center justify-between text-[13px] font-semibold">
               <label htmlFor="length">{t.length}</label>
-              <span className="length-value">
+              <span className="length-value rounded-full bg-neutral-100 px-3 py-1 text-xs font-normal text-neutral-500 [&_strong]:text-base [&_strong]:text-neutral-800">
                 <strong>{length}</strong> {t.characters}
               </span>
             </div>
             <input
               id="length"
+              className="mt-5 h-6 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-neutral-200 [&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-neutral-900 [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-neutral-200 [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-neutral-900"
               type="range"
               min="8"
               max="64"
               value={length}
               onChange={(e) => setLength(Number(e.target.value))}
             />
-            <div className="range-labels" dir="ltr">
+            <div
+              className="range-labels flex justify-between font-mono text-xs text-neutral-500"
+              dir="ltr"
+            >
               <span>8</span>
               <span>64</span>
             </div>
-            <div className="presets" aria-label={t.quickLength}>
+            <div className="presets mt-4 flex gap-2" aria-label={t.quickLength}>
               {[12, 16, 20, 32].map((n) => (
                 <button
                   key={n}
                   onClick={() => setLength(n)}
-                  className={length === n ? "active" : ""}
+                  className={`min-h-[34px] min-w-11 rounded-full border px-3 font-mono text-xs font-semibold transition-colors ${length === n ? "border-neutral-800 bg-neutral-800 text-white" : "border-neutral-200 bg-white text-neutral-500 hover:bg-neutral-100"}`}
                   aria-pressed={length === n}
                 >
                   {n}
                 </button>
               ))}
             </div>
-            <div className="options-heading">{t.options}</div>
-            <div className="options-grid">
+            <div className="options-heading mt-6 mb-2.5 text-[13px] font-semibold">
+              {t.options}
+            </div>
+            <div className="options-grid grid gap-2 min-[360px]:grid-cols-2">
               {groups.map((id) => (
                 <label
-                  className={`option ${options[id] ? "checked" : ""}`}
+                  className={`option group relative flex min-h-[55px] cursor-pointer items-center gap-2.5 rounded-[14px] border px-3 py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-neutral-900 ${options[id] ? "border-[#bdbdbd] bg-[#f7f7f7]" : "border-neutral-200 bg-white"}`}
                   key={id}
                 >
                   <input
                     type="checkbox"
+                    className="sr-only"
                     checked={options[id]}
                     onChange={(e) =>
                       setOptions({ ...options, [id]: e.target.checked })
                     }
                   />
-                  <span className="option-name">
+                  <span className="option-name flex flex-col gap-0.5 text-xs font-semibold leading-snug [&_small]:font-mono [&_small]:text-[11px] [&_small]:font-normal [&_small]:text-neutral-500">
                     {t[id]}
                     <small dir="ltr">
                       {
@@ -207,7 +228,10 @@ export function PasswordTool() {
                       }
                     </small>
                   </span>
-                  <span className="option-check" aria-hidden="true">
+                  <span
+                    className="option-check ms-auto grid size-[21px] place-items-center rounded-full border border-neutral-300 bg-white text-transparent group-has-checked:border-[#262626] group-has-checked:bg-[#262626] group-has-checked:text-white [&_svg]:w-[13px]"
+                    aria-hidden="true"
+                  >
                     <svg viewBox="0 0 16 16" fill="none">
                       <path
                         d="m3 8 3 3 7-7"
@@ -221,52 +245,26 @@ export function PasswordTool() {
                 </label>
               ))}
             </div>
-            <button className="primary-button" onClick={generate}>
+            <button
+              className="primary-button relative mt-5 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-neutral-800 bg-neutral-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700 hover:shadow-lg disabled:opacity-50 motion-reduce:transition-none"
+              onClick={generate}
+            >
               <Icon name="refresh" />
               {t.generate}
-              <span className="button-arrow" aria-hidden="true">
+              <span
+                className="button-arrow absolute end-5 flex rtl:[&_svg]:scale-x-[-1]"
+                aria-hidden="true"
+              >
                 <Icon name="arrow" />
               </span>
             </button>
-            <p className="status" role="status">
+            <p
+              className="status mt-2 min-h-5 text-xs text-neutral-600"
+              role="status"
+            >
               {notice ? t[notice] : ""}
             </p>
           </section>
-          <aside className="password-aside reveal">
-            <div className="aside-illustration" aria-hidden="true">
-              <div className="aside-ring ring-one" />
-              <div className="aside-ring ring-two" />
-              <div className="aside-shield">
-                <Icon name="shield" />
-              </div>
-              <span className="aside-spark spark-one">✦</span>
-              <span className="aside-spark spark-two">✦</span>
-            </div>
-            <div className="aside-copy">
-              <span className="aside-label">{t.privacy}</span>
-              <h2>{t.security}</h2>
-              <p>{t.securityDesc}</p>
-              <div className="aside-rule" />
-              <div className="aside-note">
-                <span className="note-icon">
-                  <Icon name="lock" />
-                </span>
-                <div>
-                  <strong>{t.localOnly}</strong>
-                  <p>{t.localOnlyDesc}</p>
-                </div>
-              </div>
-              <div className="aside-note">
-                <span className="note-icon">
-                  <Icon name="shield" />
-                </span>
-                <div>
-                  <strong>{t.tips}</strong>
-                  <p>{t.tipShort}</p>
-                </div>
-              </div>
-            </div>
-          </aside>
         </div>
       </div>
     </Shell>
