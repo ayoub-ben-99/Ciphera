@@ -1,206 +1,47 @@
-"use client";
+const Arrow = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>;
+const Eye = () => <svg viewBox="0 0 80 48" fill="none" aria-hidden="true"><path d="M4 24C17 9 31 5 40 5s23 4 36 19C63 39 49 43 40 43S17 39 4 24Z"/><circle cx="40" cy="24" r="11"/><circle cx="40" cy="24" r="4"/><path d="M40 43v5M23 39l-5 7M57 39l5 7"/></svg>;
+const Lotus = () => <svg viewBox="0 0 80 64" fill="none" aria-hidden="true"><path d="M40 56C24 48 23 30 40 6c17 24 16 42 0 50ZM40 56C23 54 12 43 9 25c15 2 25 11 31 31ZM40 56c17-2 28-13 31-31-15 2-25 11-31 31ZM13 58h54"/></svg>;
+const Sun = () => <svg viewBox="0 0 80 64" fill="none" aria-hidden="true"><circle cx="40" cy="29" r="16"/><circle cx="40" cy="29" r="10"/><path d="M40 3v7M40 48v7M14 29h7M59 29h7M21 10l5 5M54 43l5 5M59 10l-5 5M26 43l-5 5M13 60h54"/></svg>;
+const features = [
+  { n: "01", icon: <Eye/>, title: "Wonders of the collection", text: "Come face to face with remarkable objects and the people whose stories live within them.", link: "Explore the collection", href: "#collection" },
+  { n: "02", icon: <Lotus/>, title: "Stories that transcend time", text: "Journey beyond the familiar and discover a civilization in all its richness and complexity.", link: "Discover our stories", href: "#stories" },
+  { n: "03", icon: <Sun/>, title: "A world brought to life", text: "Experience ancient Egypt anew through immersive exhibitions, talks, and shared discoveries.", link: "Plan your experience", href: "#membership" },
+];
+const quotes = [
+  ["A breathtaking experience. Every room felt like opening a door to another world.", "SOPHIA M.", "VISITOR"],
+  ["The stories behind the objects stayed with me long after I left. Truly unforgettable.", "JAMES R.", "MEMBER"],
+  ["A beautiful reminder that the past still has so much to teach us about the present.", "AMARA K.", "VISITOR"],
+];
+const plans = [
+  { name: "Explorer", price: "$18", desc: "For a day of discovery.", perks: ["General exhibition admission", "Access to the collection", "Digital visitor guide"], cta: "Book a visit" },
+  { name: "Insider", price: "$65", desc: "For the endlessly curious.", perks: ["Unlimited annual admission", "Member-only exhibition previews", "10% off in the museum shop", "Invitations to special talks"], cta: "Become a member", featured: true },
+  { name: "Patron", price: "$150", desc: "For those who help history live on.", perks: ["All Insider benefits", "Bring a guest on every visit", "Private curator-led tour", "Recognition in our annual report"], cta: "Become a patron" },
+];
+function Mark() { return <svg className="brand-mark" viewBox="0 0 56 48" fill="none" aria-hidden="true"><path d="M5 38 28 5l23 33H5Z M13 38l15-22 15 22M2 43h52M18 27h20"/></svg> }
+function Divider() { return <div className="ornament" aria-hidden="true"><span></span><i>◆</i><span></span></div> }
 
-import { useEffect, useRef, useState } from "react";
-import { Button } from "./_components/ui/Button";
-import gsap from "gsap";
-import Link from "next/link";
-
-const Home = () => {
-  const [length, setLength] = useState(12);
-  const [includeUpper, setIncludeUpper] = useState(true);
-  const [includeLower, setIncludeLower] = useState(true);
-  const [includeNumbers, setIncludeNumbers] = useState(true);
-  const [includeSymbols, setIncludeSymbols] = useState(true);
-  const [password, setPassword] = useState("");
-  const [copied, setCopied] = useState(false);
-  const passwordRef = useRef<HTMLDivElement>(null);
-
-  const generatePassword = () => {
-    let chars = "";
-    if (includeUpper) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    if (includeLower) chars += "abcdefghijklmnopqrstuvwxyz";
-    if (includeNumbers) chars += "0123456789";
-    if (includeSymbols) chars += "!@#$%^&*()_+-=[]{}|;,.<>?";
-
-    if (chars === "") {
-      setPassword(": Choose at least one option");
-      return;
-    }
-
-    let newPassword = "";
-    for (let i = 0; i < length; i++) {
-      const randomIndex = Math.floor(Math.random() * chars.length);
-      newPassword += chars[randomIndex];
-    }
-
-    setPassword(newPassword);
-
-    // Animate password output
-    if (passwordRef.current) {
-      gsap.fromTo(
-        passwordRef.current,
-        { y: -10, opacity: 0, scale: -5 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.2, ease: "power2.out" }
-      );
-    }
-  };
-
-  const copyToClipboard = () => {
-    if (password && !password.startsWith(":")) {
-      navigator.clipboard.writeText(password);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    }
-  };
-
-  useEffect(() => {
-    generatePassword();
-  }, []);
-
-  return (
-    <header className="relative w-full min-h-screen flex justify-center items-center flex-col px-2 py-6 sm:px-4 sm:py-10">
-      {/* Blur backgrounds */}
-      <div className="bg-[var(--p-d)] h-20 w-20 sm:h-32 sm:w-32 absolute left-1/2 top-1/2 -translate-1/2 blur-[60px]" />
-      <div className="bg-[var(--p-light)] h-20 w-20 sm:h-32 sm:w-32 absolute left-1/2 top-1/3 -translate-1/2 blur-[60px]" />
-      <div className="bg-[var(--p-dark)] h-20 w-20 sm:h-32 sm:w-32 absolute left-1/2 top-1/2 -translate-1/2 blur-[60px]" />
-
-      <main className="w-full max-w-sm mx-auto p-3 sm:p-5 bg-black/10 backdrop-blur-xl border border-white/15 rounded-xl shadow-2xl space-y-4 z-10">
-        <h1 className="text-xl sm:text-2xl uppercase font-bold text-center text-[var(--p-light)]">
-          <i className="ri-key-2-fill text-2xl sm:text-4xl text-[var(--p-d)]"></i>{" "}
-          Password Generator
-        </h1>
-
-        {/* Password Display */}
-        <div
-          ref={passwordRef}
-          className={`px-5 py-3 h-auto text-xs sm:text-lg font-mono flex justify-center items-center rounded-full border border-white/15 break-words min-h-[2.5rem] transition-all duration-200 ${
-            password.startsWith(":")
-              ? "bg-red-950 text-red-300"
-              : "bg-white/10 text-white"
-          }`}
-        >
-          {password.startsWith(":") && (
-            <i className="ri-error-warning-line mr-1" />
-          )}
-          {password}
-        </div>
-
-        {/* Buttons */}
-        <div className="flex flex-row justify-center gap-2 sm:gap-3">
-          <Button
-            onClick={generatePassword}
-            className="gap-2 bg-gradient-to-br from-[var(--p-dark)] to-[var(--p-d)] w-full"
-          >
-            <i className="ri-restart-line text-sm sm:text-base"></i> Generate
-          </Button>
-
-          <Button
-            onClick={copyToClipboard}
-            className={`gap-2 w-full transition-all duration-200 ${
-              copied
-                ? "bg-[var(--p-dark)]"
-                : "bg-gradient-to-tr from-[var(--p-dark)] to-[var(--p-d)]"
-            }`}
-          >
-            <i className={copied ? "ri-check-line" : "ri-file-copy-line"}></i>
-            {copied ? "Copied" : "Copy"}
-          </Button>
-        </div>
-
-        {/* Length */}
-        <div className="space-y-1">
-          <label className="font-medium block text-xs sm:text-sm">
-            Password Length :
-          </label>
-          <div className="*:select-none flex items-center px-3 py-1.5 rounded-full border border-white/15 w-fit">
-            <button
-              onClick={() => setLength((prev) => Math.max(4, prev - 1))}
-              className="active:scale-90 cursor-pointer hover:bg-white/5 w-8 sm:w-9 rounded-full font-bold text-base"
-            >
-              -
-            </button>
-
-            <input
-              type="text"
-              value={length}
-              readOnly
-              className="cursor-pointer w-10 sm:w-14 outline-none select-none border-none text-center rounded-full bg-transparent text-white"
-            />
-
-            <button
-              onClick={() => setLength((prev) => Math.min(64, prev + 1))}
-              className="active:scale-90 cursor-pointer rounded-full font-bold text-base hover:bg-white/5 w-8 sm:w-9"
-            >
-              +
-            </button>
-          </div>
-        </div>
-
-        {/* Options */}
-        <div className="grid grid-cols-2 gap-2 sm:gap-3">
-          {[
-            {
-              label: "Uppercase",
-              style: "ABC...",
-              state: includeUpper,
-              setter: setIncludeUpper,
-            },
-            {
-              label: "Lowercase",
-              style: "abc...",
-              state: includeLower,
-              setter: setIncludeLower,
-            },
-            {
-              label: "Numbers",
-              style: "123...",
-              state: includeNumbers,
-              setter: setIncludeNumbers,
-            },
-            {
-              label: "Symbols",
-              style: "!@#...",
-              state: includeSymbols,
-              setter: setIncludeSymbols,
-            },
-          ].map((option, idx) => (
-            <div
-              key={idx}
-              onClick={() => option.setter(!option.state)}
-              className={`cursor-pointer text-[10px] sm:text-sm text-center p-1.5 sm:p-2.5 rounded-full font-medium transition-all duration-200 active:scale-95${
-                option.state
-                  ? "text-white backdrop-blur-2xl bg-gradient-to-bl bg-[var(--p-d)] to-[var(--p-dark)]"
-                  : " bg-white/5 text-gray-300/50 hover:text-gray-200"
-              }`}
-            >
-              <h1 className="font-medium">
-                {option.label} : <span>{option.style}</span>
-              </h1>
-            </div>
-          ))}
-        </div>
-      </main>
-
-      {/* GitHub link */}
-      <div className="absolute z-50 mt-4 top-10/11 left-1/5 -translate-1/2 bg-white/5 px-2 border border-white/15 rounded-full flex justify-center items-center py-2 text-base">
-        <Link
-          href="https://github.com/ayoub-ben-99"
-          target="_blank"
-          className="px-3"
-        >
-          <i className="ri-github-fill" />
-        </Link>
-        <Link
-          href="https://a-code01.vercel.app"
-          target="_blank"
-          className="px-3 font-bold"
-        >
-          {" "}
-          a code <span className="text-[var(--p-d)] text-xl">.</span>
-        </Link>
-      </div>
-    </header>
-  );
-};
-
-export default Home;
+export default function Home() {
+  return <main>
+    <div className="announcement">A JOURNEY THROUGH THE LAND OF THE PHARAOHS <span>✦</span> DISCOVER THE EXTRAORDINARY</div>
+    <header className="nav-wrap"><nav className="nav container" aria-label="Main navigation">
+      <a className="brand" href="#top" aria-label="The House of Kemet home"><Mark/><span>THE HOUSE <small>OF</small> KEMET<em>AN ANCIENT WORLD, REIMAGINED</em></span></a>
+      <div className="nav-links"><a href="#collection">The Collection</a><a href="#stories">Our Story</a><a href="#experiences">Experiences</a><a href="#membership">Membership</a><a href="/password">Password Generator</a><a href="/ciphers">Ciphers</a></div>
+      <a href="#membership" className="nav-cta">PLAN YOUR VISIT <Arrow/></a>
+    </nav></header>
+    <section className="hero" id="top">
+      <div className="hero-image"></div><div className="hero-shade"></div>
+      <div className="hero-frame"><span className="corner tl"></span><span className="corner tr"></span><span className="corner bl"></span><span className="corner br"></span></div>
+      <div className="hero-content"><div className="eyebrow light"><span></span> A WORLD BEYOND TIME <span></span></div><h1>Where eternity<br/><em>begins.</em></h1><p>Step into the extraordinary world of ancient Egypt.<br className="desktop"/> Discover the stories, artistry, and wonder that have<br className="desktop"/> captivated humanity for millennia.</p><div className="hero-actions"><a className="button gold" href="#collection">EXPLORE THE COLLECTION <Arrow/></a><a className="button outline-light" href="#stories">DISCOVER OUR STORY <Arrow/></a></div><div className="hero-bottom">SCROLL TO DISCOVER <span>↓</span></div></div>
+      <div className="hero-side left">EST. MMXXIV</div><div className="hero-side right">THE HOUSE OF KEMET</div>
+    </section>
+    <div className="pattern-band" aria-hidden="true"></div>
+    <section className="intro section" id="collection"><div className="section-kicker">THE PAST IS ONLY THE BEGINNING</div><h2>Walk among <em>legends.</em></h2><Divider/><p className="intro-copy">More than a glimpse into history, this is an invitation to connect with a world of beauty, belief, and boundless imagination.</p>
+      <div className="features" id="experiences">{features.map(f => <article className="feature" key={f.n}><div className="feature-number">{f.n} <span></span></div><div className="feature-icon">{f.icon}</div><h3>{f.title}</h3><p>{f.text}</p><a className="text-link" href={f.href}>{f.link} <Arrow/></a></article>)}</div>
+    </section>
+    <section className="story" id="stories"><div className="story-art"><div className="sun-disc"></div><div className="pyramid p1"></div><div className="pyramid p2"></div><div className="art-caption">ANCIENT WONDERS <span>✦</span> ENDURING STORIES</div></div><div className="story-copy"><div className="section-kicker">A LEGACY THAT LIVES ON</div><h2>History is never<br/><em>truly silent.</em></h2><Divider/><p>For thousands of years, the wonders of ancient Egypt have inspired the world. Here, their stories are yours to discover.</p><p>From the grandeur of the pharaohs to the beauty of everyday life, we bring the past a little closer to the present.</p><a href="#membership" className="button dark">BE PART OF THE STORY <Arrow/></a></div></section>
+    <section className="testimonials section"><div className="section-kicker">WORDS FROM OUR VISITORS</div><h2>Stories worth <em>sharing.</em></h2><Divider/><div className="quote-grid">{quotes.map(q => <article className="quote" key={q[1]}><div className="quote-mark">“</div><p>{q[0]}</p><div className="quote-person"><strong>{q[1]}</strong><span>{q[2]}</span></div></article>)}</div></section>
+    <section className="pricing section" id="membership"><div className="section-kicker">YOUR JOURNEY AWAITS</div><h2>Make history <em>yours.</em></h2><Divider/><p className="intro-copy">Whether for a day or a year, there is always more to discover.</p><div className="pricing-grid">{plans.map(p => <article className={`plan ${p.featured ? 'featured' : ''}`} key={p.name}>{p.featured && <div className="popular">MOST LOVED</div>}<div className="plan-name">{p.name}</div><p>{p.desc}</p><div className="price">{p.price}<span> / {p.name === 'Explorer' ? 'visit' : 'year'}</span></div><div className="plan-rule"></div><ul>{p.perks.map(perk => <li key={perk}><span>✦</span>{perk}</li>)}</ul><a href={`mailto:visit@houseofkemet.com?subject=${encodeURIComponent(p.cta)}`} className={`button ${p.featured ? 'gold' : 'outline-dark'}`}>{p.cta.toUpperCase()} <Arrow/></a></article>)}</div></section>
+    <section className="final-cta"><div className="section-kicker">THE PAST IS CALLING</div><h2>Come closer to <em>the extraordinary.</em></h2><p>There are stories waiting to be discovered. Let your journey begin.</p><a className="button gold" href="#membership">PLAN YOUR VISIT <Arrow/></a></section>
+    <footer><div className="footer-inner container"><div className="footer-brand"><a className="brand" href="#top"><Mark/><span>THE HOUSE <small>OF</small> KEMET<em>AN ANCIENT WORLD, REIMAGINED</em></span></a><p>Keeping the wonder of ancient Egypt alive for generations to come.</p></div><div><h4>EXPLORE</h4><a href="#collection">The Collection</a><a href="#stories">Our Story</a><a href="#experiences">Experiences</a></div><div><h4>VISIT</h4><a href="#membership">Plan Your Visit</a><a href="#membership">Membership</a><a href="mailto:visit@houseofkemet.com">Contact Us</a></div><div><h4>FOLLOW THE JOURNEY</h4><p>Discover more stories from the ancient world.</p><div className="socials"><a href="https://instagram.com" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://facebook.com" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3h2.7v8h3.4Z"/></svg></a><a href="https://youtube.com" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></a></div></div></div><div className="footer-bottom container"><span>© 2026 THE HOUSE OF KEMET. ALL RIGHTS RESERVED.</span><div><a href="mailto:visit@houseofkemet.com?subject=Privacy%20policy">PRIVACY POLICY</a><a href="mailto:visit@houseofkemet.com?subject=Terms%20of%20use">TERMS OF USE</a></div><span>MADE FOR THE CURIOUS <b>✦</b></span></div></footer>
+  </main>
+}
