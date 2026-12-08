@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ciphers, type Cipher } from "./ciphers";
 import { CipherArtwork } from "./CipherArtwork";
 import { Icon } from "./Icon";
+import { SegmentedControl } from "./SegmentedControl";
 import { Shell, useIntro, copyText } from "./shared";
 import {
   useLang,
@@ -131,21 +132,15 @@ export function CipherTool() {
               <h2>{t.collection}</h2>
               <p>{t.collectionDesc}</p>
             </div>
-            <div
-              className="filters flex flex-wrap gap-0.5 rounded-[18px] bg-neutral-100 p-1 sm:rounded-full"
-              aria-label={t.collection}
-            >
-              {(["all", "historical", "modern", "hash"] as const).map((id) => (
-                <button
-                  key={id}
-                  className={`min-h-[38px] rounded-full px-3 text-xs font-semibold transition-colors ${filter === id ? "bg-neutral-800 text-white" : "text-neutral-600 hover:bg-neutral-200"}`}
-                  onClick={() => setFilter(id)}
-                  aria-pressed={filter === id}
-                >
-                  {t[id]}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              label={t.collection}
+              value={filter}
+              className="w-full sm:w-auto"
+              items={(["all", "historical", "modern", "hash"] as const).map(
+                (id) => ({ value: id, label: t[id] }),
+              )}
+              onChange={setFilter}
+            />
           </div>
           <div className="cipher-grid grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
             {ciphers
@@ -267,29 +262,27 @@ export function CipherTool() {
                 <div className="detail-work p-6 sm:p-7 [&>h2]:text-xl [&>h2]:font-semibold [&>p]:text-sm [&>p]:text-neutral-500 [&>label]:mt-4 [&>label]:mb-2 [&>label]:block [&>label]:text-[13px] [&>label]:font-semibold [&_textarea]:w-full [&_textarea]:min-h-[110px] [&_textarea]:resize-y [&_textarea]:rounded-[14px] [&_textarea]:border [&_textarea]:border-neutral-300 [&_textarea]:p-3 [&_textarea]:text-sm [&_input]:w-full [&_input]:rounded-[14px] [&_input]:border [&_input]:border-neutral-300 [&_input]:p-3 [&_input]:text-sm">
                   <h2>{t.lab}</h2>
                   <p>{t.local}</p>
-                  <div className="mode-switch my-6 flex gap-1 rounded-full bg-neutral-100 p-1">
-                    <button
-                      className={`min-h-10 flex-1 rounded-full text-[13px] font-semibold ${mode === "encrypt" ? "bg-white text-neutral-800 shadow-sm" : "text-neutral-500"}`}
-                      onClick={() => {
-                        setMode("encrypt");
-                        setResult("");
-                        setNotice(null);
-                      }}
-                    >
-                      {selected.kind === "hash" ? t.digest : t.encrypt}
-                    </button>
-                    <button
-                      disabled={!selected.decrypt}
-                      className={`min-h-10 flex-1 rounded-full text-[13px] font-semibold ${mode === "decrypt" ? "bg-white text-neutral-800 shadow-sm" : "text-neutral-500"}`}
-                      onClick={() => {
-                        setMode("decrypt");
-                        setResult("");
-                        setNotice(null);
-                      }}
-                    >
-                      {t.decrypt}
-                    </button>
-                  </div>
+                  <SegmentedControl
+                    label={t.lab}
+                    className="my-6 w-full"
+                    value={mode}
+                    items={[
+                      {
+                        value: "encrypt",
+                        label: selected.kind === "hash" ? t.digest : t.encrypt,
+                      },
+                      {
+                        value: "decrypt",
+                        label: t.decrypt,
+                        disabled: !selected.decrypt,
+                      },
+                    ]}
+                    onChange={(next) => {
+                      setMode(next as "encrypt" | "decrypt");
+                      setResult("");
+                      setNotice(null);
+                    }}
+                  />
                   <label htmlFor="cipher-input">
                     {mode === "decrypt" ? t.encrypted : t.input}
                   </label>
