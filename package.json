@@ -1,26 +1,21 @@
 {
-  "name": "my-app",
+  "name": "athar-privacy-tools",
   "version": "0.1.0",
   "private": true,
-  "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
-  "license": "ISC",
-  "author": "",
+  "description": "A bilingual, browser-based password generator and cipher explorer.",
   "type": "commonjs",
-  "main": "index.js",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "gsap": "^3.13.0",
     "next": "^15.5.29",
     "next-intl": "^4.17.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "remixicon": "^4.6.0",
-    "remixicon-react": "^1.0.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -29,5 +24,20 @@
     "@types/react-dom": "^19",
     "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+  "keywords": [
+    "password-generator",
+    "cryptography",
+    "privacy",
+    "nextjs",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ayoub-ben-99/passwordGenerator.git"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "license": "ISC"
 }
