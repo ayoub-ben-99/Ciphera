@@ -10,7 +10,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl">
+    <html
+      lang="ar"
+      dir="rtl"
+      className="[scrollbar-width:thin] [scrollbar-color:#262626_#f5f5f5]"
+    >
       <body>
         <LocaleProvider>{children}</LocaleProvider>
       </body>
