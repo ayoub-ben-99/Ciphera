@@ -134,8 +134,9 @@ export function CipherTool() {
             </div>
             <SegmentedControl
               label={t.collection}
+              darkActive
               value={filter}
-              className="w-full sm:w-auto"
+              className="w-full sm:w-auto [&_[data-segment]]:min-w-max [&_[data-segment]]:px-2.5"
               items={(["all", "historical", "modern", "hash"] as const).map(
                 (id) => ({ value: id, label: t[id] }),
               )}
@@ -199,7 +200,7 @@ export function CipherTool() {
           {selected && info && (
             <dialog
               ref={dialogRef}
-              className="cipher-modal fixed inset-0 m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[1020px] overflow-auto rounded-[20px] border border-neutral-200 bg-white p-0 text-neutral-800 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm sm:max-h-[90dvh] sm:w-[calc(100%-40px)]"
+              className="cipher-modal [scrollbar-width:thin] [scrollbar-color:#262626_#f5f5f5] fixed inset-0 m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[1020px] overflow-auto rounded-[20px] border border-neutral-200 bg-white p-0 text-neutral-800 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm sm:max-h-[90dvh] sm:w-[calc(100%-40px)]"
               aria-labelledby="cipher-modal-title"
               onClose={() => setSelected(null)}
               onClick={(e) => {

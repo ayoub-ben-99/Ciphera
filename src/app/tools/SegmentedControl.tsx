@@ -12,6 +12,7 @@ type Props = {
   label: string;
   onChange?: (value: string) => void;
   navigation?: boolean;
+  darkActive?: boolean;
   className?: string;
 };
 
@@ -22,6 +23,7 @@ export function SegmentedControl({
   label,
   onChange,
   navigation = false,
+  darkActive = false,
   className = "",
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -128,7 +130,7 @@ export function SegmentedControl({
       <span
         ref={indicatorRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 rounded-full bg-white opacity-0 shadow-sm"
+        className={`pointer-events-none absolute left-0 top-0 rounded-full opacity-0 shadow-sm ${darkActive ? "bg-neutral-900" : "bg-white"}`}
       />
       {items.map((item) =>
         item.href ? (
@@ -139,7 +141,7 @@ export function SegmentedControl({
             data-active={item.value === value}
             aria-current={item.value === value ? "page" : undefined}
             onClick={(event) => handleLink(event, item)}
-            className={`${itemClass} ${item.value === value ? "text-neutral-900" : "text-neutral-500 hover:text-neutral-900"}`}
+            className={`${itemClass} ${item.value === value ? (darkActive ? "text-white" : "text-neutral-900") : "text-neutral-500 hover:text-neutral-900"}`}
           >
             {item.label}
           </Link>
@@ -152,7 +154,7 @@ export function SegmentedControl({
             aria-pressed={item.value === value}
             disabled={item.disabled}
             onClick={() => onChange?.(item.value)}
-            className={`${itemClass} ${item.value === value ? "text-neutral-900" : "text-neutral-500 hover:text-neutral-900"}`}
+            className={`${itemClass} ${item.value === value ? (darkActive ? "text-white" : "text-neutral-900") : "text-neutral-500 hover:text-neutral-900"}`}
           >
             {item.label}
           </button>
