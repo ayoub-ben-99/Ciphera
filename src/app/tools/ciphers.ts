@@ -3,11 +3,6 @@ export interface Cipher {
   id: string;
   name: string;
   kind: Kind;
-  year: string;
-  inventor: string;
-  story: string;
-  how: string[];
-  keyLabel?: string;
   keyDefault?: string;
   encrypt: (text: string, key: string) => Promise<string>;
   decrypt?: (text: string, key: string) => Promise<string>;
@@ -72,16 +67,6 @@ export const ciphers: Cipher[] = [
     id: "atbash",
     name: "Atbash",
     kind: "historical",
-    year: "نحو 600 ق.م",
-    inventor: "كتبة العبرانيين",
-    story:
-      "شفرة استبدال قديمة تعكس ترتيب الأبجدية، ووردت أمثلة عليها في سفر إرميا.",
-    how: [
-      "اقلب ترتيب الرموز.",
-      "استبدل كل رمز بنظيره في الترتيب المعكوس.",
-      "تعمل هذه النسخة على 95 رمز ASCII مطبوعاً.",
-      "العملية نفسها تفك التشفير.",
-    ],
     encrypt: async (t) => shift(t, (_, c) => 94 - c),
     decrypt: async (t) => shift(t, (_, c) => 94 - c),
   },
@@ -89,17 +74,6 @@ export const ciphers: Cipher[] = [
     id: "caesar",
     name: "Caesar",
     kind: "historical",
-    year: "نحو 50 ق.م",
-    inventor: "يوليوس قيصر",
-    story:
-      "استعمل قيصر إزاحة الحروف في مراسلاته العسكرية كما ذكر المؤرخ سويتونيوس.",
-    how: [
-      "اختر رقم الإزاحة.",
-      "حرّك كل رمز للأمام بهذا العدد.",
-      "لفك التشفير حرّك للخلف بالعدد نفسه.",
-      "هذه النسخة تحوّل رموز ASCII المطبوعة فقط.",
-    ],
-    keyLabel: "الإزاحة",
     keyDefault: "3",
     encrypt: async (t, k) =>
       shift(
@@ -120,17 +94,6 @@ export const ciphers: Cipher[] = [
     id: "vigenere",
     name: "Vigenère",
     kind: "historical",
-    year: "1553",
-    inventor: "جيوفاني بيلاسو",
-    story:
-      "نُسبت لاحقاً إلى بليز دي فيجينير، وعُرفت طويلاً باسم الشفرة التي لا تُحل.",
-    how: [
-      "اختر كلمة مفتاح.",
-      "كرّر المفتاح بطول النص.",
-      "يحدد كل رمز في المفتاح إزاحة الرمز المقابل.",
-      "تُترك الرموز خارج ASCII المطبوعة كما هي.",
-    ],
-    keyLabel: "كلمة المفتاح",
     keyDefault: "KEY",
     encrypt: async (t, k) => {
       const key = [...(k || "KEY")].map((c) => mod(c.charCodeAt(0) - 32, 95));
@@ -145,17 +108,6 @@ export const ciphers: Cipher[] = [
     id: "railfence",
     name: "Rail Fence",
     kind: "historical",
-    year: "نحو 1861",
-    inventor: "غير معروف",
-    story:
-      "شفرة نقل تعيد ترتيب الرموز على قضبان متعرجة، واستُعملت في الحرب الأهلية الأمريكية.",
-    how: [
-      "اختر عدد القضبان من 2 إلى 10.",
-      "اكتب الرموز بشكل متعرج.",
-      "اقرأ القضبان واحداً بعد الآخر.",
-      "يتغير ترتيب الرموز فقط، لا قيمتها.",
-    ],
-    keyLabel: "عدد القضبان (2 إلى 10)",
     keyDefault: "3",
     encrypt: async (t, k) => {
       const a = [...t];
@@ -174,16 +126,6 @@ export const ciphers: Cipher[] = [
     id: "otp",
     name: "One-Time Pad",
     kind: "historical",
-    year: "1917",
-    inventor: "جيلبرت فيرنام وجوزيف موبورنيه",
-    story:
-      "تكون آمنة نظرياً فقط عند استخدام مفتاح عشوائي وسري بطول الرسالة مرة واحدة.",
-    how: [
-      "يُولّد مفتاح عشوائي بطول النص.",
-      "تُطبّق عملية XOR على البايتات.",
-      "لا تستخدم المفتاح مرتين.",
-      "للشرح فقط: الناتج يحتوي على المفتاح، لذا لا يوفر سرية.",
-    ],
     encrypt: async (t) => {
       const data = enc.encode(t),
         pad = crypto.getRandomValues(new Uint8Array(data.length));
@@ -204,17 +146,6 @@ export const ciphers: Cipher[] = [
     id: "aes",
     name: "AES-256-GCM",
     kind: "modern",
-    year: "1998 / 2001",
-    inventor: "جون ديمن وفنسنت رايجمن",
-    story:
-      "معيار تشفير حديث يعتمد عليه في حماية البيانات، ويضيف وضع GCM مصادقة للنص المشفر.",
-    how: [
-      "اشتقاق مفتاح باستخدام PBKDF2 وملح عشوائي.",
-      "توليد IV عشوائي من 12 بايت.",
-      "تشفير النص مع وسم مصادقة.",
-      "الناتج يجمع الملح و IV والنص المشفر بصيغة Base64.",
-    ],
-    keyLabel: "عبارة المرور",
     keyDefault: "",
     encrypt: async (t, k) => {
       if (!k) throw Error("أدخل عبارة المرور");
@@ -252,15 +183,6 @@ export const ciphers: Cipher[] = [
     id: "sha256",
     name: "SHA-256",
     kind: "hash",
-    year: "2001",
-    inventor: "وكالة الأمن القومي الأمريكية ونشرها NIST",
-    story: "دالة تجزئة من عائلة SHA-2 تنتج بصمة ثابتة بطول 256 بت.",
-    how: [
-      "حوّل النص إلى بايتات.",
-      "عالج البيانات على شكل كتل.",
-      "الناتج بصمة ثابتة من 256 بت.",
-      "التجزئة ليست تشفيراً ولا يمكن عكسها.",
-    ],
     encrypt: async (t) =>
       hex(new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(t)))),
   },
@@ -268,16 +190,6 @@ export const ciphers: Cipher[] = [
     id: "pbkdf2",
     name: "PBKDF2-SHA256",
     kind: "hash",
-    year: "2000",
-    inventor: "RSA Laboratories",
-    story:
-      "دالة اشتقاق مفاتيح تستخدم ملحاً وتكرارات لإبطاء تخمين كلمات المرور.",
-    how: [
-      "ولّد ملحاً عشوائياً.",
-      "طبّق HMAC-SHA256 عدد 600,000 مرة.",
-      "التكرار يبطئ هجمات التخمين.",
-      "الناتج يتضمن عدد التكرارات والملح والبصمة.",
-    ],
     encrypt: async (t) => {
       const salt = crypto.getRandomValues(new Uint8Array(16)),
         base = await crypto.subtle.importKey(
