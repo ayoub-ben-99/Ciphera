@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SegmentedControl } from "./SegmentedControl";
 import gsap from "gsap";
 import { Icon } from "./Icon";
+import { AnimatedText } from "./AnimatedText";
 import { animateInteraction } from "./motion";
 import type { UIStrings } from "../../i18n/LocaleProvider";
 
@@ -47,37 +48,27 @@ export function Shell({
             aria-label={t.brand}
           >
             <span
-              className="brand-mark grid size-10 shrink-0 place-items-center rounded-[13px] bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+              className="brand-mark grid size-10 shrink-0 place-items-center text-neutral-900 dark:text-white"
               aria-hidden="true"
             >
-              <svg viewBox="0 0 32 32" fill="none" className="size-7">
+              <svg viewBox="0 0 40 40" fill="none" className="size-10">
                 <path
-                  d="M11 14v-3a5 5 0 0 1 10 0v3"
+                  d="M28.5 9a14 14 0 1 0 0 22"
                   stroke="currentColor"
-                  strokeWidth="1.7"
+                  strokeWidth="3.2"
                   strokeLinecap="round"
                 />
-                <rect
-                  x="8.5"
-                  y="14"
-                  width="15"
-                  height="11"
-                  rx="3"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                />
-                <circle cx="16" cy="18.5" r="1.3" fill="currentColor" />
                 <path
-                  d="M16 20v1.5M5 10l-2 3 2 3M27 10l2 3-2 3"
+                  d="M18 20h13m-4-4 4 4-4 4"
                   stroke="currentColor"
-                  strokeWidth="1.5"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </svg>
             </span>
             <span>
-              {t.brand}
+              <AnimatedText text={t.brand} interval={5000} />
               <small>{t.tag}</small>
             </span>
           </Link>
