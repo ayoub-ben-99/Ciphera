@@ -195,7 +195,7 @@ export function PasswordTool() {
                 />
                 {password ? t.ready : t.waiting}
               </div>
-              <div className="output-main my-4 flex items-center justify-between gap-3 [&_output]:min-w-0 [&_output]:break-all [&_output]:font-mono [&_output]:text-base sm:[&_output]:text-xl">
+              <div className="output-main my-4 grid min-w-0 gap-4 sm:flex sm:items-center sm:justify-between sm:gap-3 [&_output]:block [&_output]:min-w-0 [&_output]:max-w-full [&_output]:break-all [&_output]:font-mono [&_output]:text-base sm:[&_output]:text-xl">
                 <output
                   dir="ltr"
                   className={
@@ -215,7 +215,7 @@ export function PasswordTool() {
                       : t.waiting}
                   </span>
                 </output>
-                <div className="flex shrink-0 items-center gap-1.5">
+                <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:items-center sm:gap-1.5">
                   <button
                     type="button"
                     onClick={(event) => {
@@ -228,12 +228,15 @@ export function PasswordTool() {
                     aria-pressed={revealed}
                     aria-label={revealed ? t.hidePassword : t.showPassword}
                     title={revealed ? t.hidePassword : t.showPassword}
-                    className="grid size-[42px] place-items-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 disabled:opacity-40 motion-reduce:transition-none"
+                    className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full bg-white px-3 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-700 disabled:opacity-40 motion-reduce:transition-none sm:size-[42px] sm:bg-transparent sm:p-0 sm:dark:bg-transparent"
                   >
                     <Icon name={revealed ? "eye-off" : "eye"} />
+                    <span className="sm:sr-only">
+                      {revealed ? t.hidePassword : t.showPassword}
+                    </span>
                   </button>
                   <button
-                    className="copy-button inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 text-xs font-semibold transition hover:bg-neutral-100 dark:hover:bg-neutral-800 motion-reduce:transition-none"
+                    className="copy-button inline-flex min-h-11 min-w-0 items-center justify-center gap-2 sm:shrink-0 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 text-xs font-semibold transition hover:bg-neutral-100 dark:hover:bg-neutral-800 motion-reduce:transition-none"
                     onClick={copy}
                     disabled={!password}
                     aria-label={copied ? t.copied : t.copy}
@@ -310,7 +313,7 @@ export function PasswordTool() {
             <div className="options-heading mt-6 mb-2.5 text-[13px] font-semibold">
               {t.options}
             </div>
-            <div className="options-grid grid gap-2 min-[360px]:grid-cols-2">
+            <div className="options-grid grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
               {groups.map((id) => (
                 <label
                   className={`option group relative flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-neutral-900 motion-reduce:transition-none ${options[id] ? "bg-neutral-100 dark:bg-neutral-800" : "bg-neutral-50 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800"}`}
@@ -329,9 +332,9 @@ export function PasswordTool() {
                       );
                     }}
                   />
-                  <span className="option-name flex flex-col gap-1 text-[13px] font-semibold leading-snug [&_small]:font-mono [&_small]:text-[11px] [&_small]:font-normal [&_small]:text-neutral-500 dark:[&_small]:text-neutral-400">
+                  <span className="option-name flex min-w-0 flex-1 flex-col gap-1 text-start text-[13px] font-semibold leading-snug [&_small]:font-mono [&_small]:text-[11px] [&_small]:font-normal [&_small]:text-neutral-500 dark:[&_small]:text-neutral-400">
                     {t[id]}
-                    <small dir="ltr">
+                    <small dir="ltr" className="self-start">
                       {
                         {
                           upper: "ABC",

@@ -83,7 +83,9 @@
     "lightMode": "تفعيل الوضع الفاتح",
     "showPassword": "إظهار كلمة المرور",
     "hidePassword": "إخفاء كلمة المرور",
-    "passwordHidden": "كلمة المرور مخفية"
+    "passwordHidden": "كلمة المرور مخفية",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة"
   },
   "ciphers": {
     "atbash": {

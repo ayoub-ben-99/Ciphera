@@ -83,7 +83,9 @@
     "lightMode": "Switch to light mode",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "passwordHidden": "Password hidden"
+    "passwordHidden": "Password hidden",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "ciphers": {
     "atbash": {
