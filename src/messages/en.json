@@ -1,7 +1,7 @@
 {
   "ui": {
-    "brand": "Athar",
-    "tag": "Tools for privacy",
+    "brand": "Ciphera",
+    "tag": "Cryptography tools",
     "password": "Password generator",
     "cipher": "Encryption",
     "introPass": "Better passwords, simply.",
@@ -83,7 +83,10 @@
     "removeFavorite": "Remove from favorites",
     "emptyFavorites": "No favorite ciphers match this filter.",
     "darkMode": "Switch to dark mode",
-    "lightMode": "Switch to light mode"
+    "lightMode": "Switch to light mode",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordHidden": "Password hidden"
   },
   "ciphers": {
     "atbash": {

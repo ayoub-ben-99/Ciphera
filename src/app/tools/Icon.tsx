@@ -10,7 +10,15 @@ export function Icon({ name }: { name: string }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {name === "heart" ? (
+      {name === "check" ? (
+        <path d="m5 12 4 4L19 6" />
+      ) : name === "eye" || name === "eye-off" ? (
+        <>
+          <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+          {name === "eye-off" && <path d="M3 3l18 18" />}
+        </>
+      ) : name === "heart" ? (
         <path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z" />
       ) : name === "sun" ? (
         <>
