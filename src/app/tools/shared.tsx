@@ -1,9 +1,10 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SegmentedControl } from "./SegmentedControl";
 import gsap from "gsap";
 import { Icon } from "./Icon";
+import { animateInteraction } from "./motion";
 import type { UIStrings } from "../../i18n/LocaleProvider";
 
 export function Shell({
@@ -19,20 +20,34 @@ export function Shell({
   t: UIStrings;
   change: () => void;
 }) {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+  function toggleTheme() {
+    const next = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", next);
+    setDark(next);
+    try {
+      localStorage.setItem("athar-theme", next ? "dark" : "light");
+    } catch {
+      /* Storage may be unavailable. */
+    }
+  }
   return (
     <div
-      className="workspace min-h-screen flex flex-col bg-[#f7f7f7] text-neutral-800 text-[15px] leading-relaxed [&_button]:cursor-pointer [&_a]:cursor-pointer [&_button:disabled]:opacity-50 [&_button:disabled]:cursor-not-allowed [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-neutral-900 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-neutral-900 [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-neutral-900 [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-neutral-900"
+      className="workspace min-h-screen flex flex-col bg-[#f7f7f7] dark:bg-neutral-950 text-neutral-800 dark:text-neutral-100 text-[15px] leading-relaxed [&_button]:cursor-pointer [&_a]:cursor-pointer [&_button:disabled]:opacity-50 [&_button:disabled]:cursor-not-allowed [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-neutral-900 dark:[&_button:focus-visible]:outline-white [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-neutral-900 dark:[&_a:focus-visible]:outline-white [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-neutral-900 dark:[&_input:focus-visible]:outline-white [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-neutral-900 dark:[&_textarea:focus-visible]:outline-white"
       dir={lang === "ar" ? "rtl" : "ltr"}
     >
-      <header className="header border-b border-neutral-200 bg-white/95">
+      <header className="header border-b border-neutral-200 dark:border-neutral-700 bg-white/95 dark:bg-neutral-900/95">
         <div className="header-inner mx-auto flex max-w-[1200px] min-h-20 items-center gap-3 px-5 pt-3 flex-wrap sm:flex-nowrap sm:gap-12 sm:px-7 sm:pt-0">
           <Link
             href="/"
-            className="brand flex items-center gap-3 text-lg font-bold leading-tight whitespace-nowrap [&_small]:block [&_small]:text-[10px] [&_small]:font-medium [&_small]:text-neutral-500"
+            className="brand flex items-center gap-3 text-lg font-bold leading-tight whitespace-nowrap [&_small]:block [&_small]:text-[10px] [&_small]:font-medium [&_small]:text-neutral-500 dark:[&_small]:text-neutral-400"
             aria-label={t.brand}
           >
             <span
-              className="brand-mark flex h-7 w-7 items-center gap-[3px] [&_span]:w-[5px] [&_span]:rounded-full [&_span]:bg-neutral-800 [&_span]:h-3 [&_span:nth-child(2)]:h-6"
+              className="brand-mark flex h-7 w-7 items-center gap-[3px] [&_span]:w-[5px] [&_span]:rounded-full [&_span]:bg-neutral-800 dark:[&_span]:bg-neutral-100 [&_span]:h-3 [&_span:nth-child(2)]:h-6"
               aria-hidden="true"
             >
               <span />
@@ -60,13 +75,30 @@ export function Shell({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.githubLabel}
-              className="grid size-[42px] place-items-center rounded-full text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 motion-reduce:transition-none"
+              className="grid size-[42px] place-items-center rounded-full text-neutral-800 dark:text-neutral-100 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 motion-reduce:transition-none"
             >
               <Icon name="github" />
             </a>
             <button
-              className="language inline-flex min-h-[42px] items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 text-xs font-semibold transition-colors hover:bg-neutral-100 motion-reduce:transition-none"
-              onClick={change}
+              type="button"
+              onClick={(event) => {
+                toggleTheme();
+                animateInteraction(event.currentTarget, { rotate: -25 });
+              }}
+              aria-label={dark ? t.lightMode : t.darkMode}
+              title={dark ? t.lightMode : t.darkMode}
+              className="grid size-[42px] place-items-center rounded-full text-neutral-800 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-white"
+            >
+              <Icon name={dark ? "sun" : "moon"} />
+            </button>
+            <button
+              className="language inline-flex min-h-[42px] items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 text-xs font-semibold transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800 motion-reduce:transition-none"
+              onClick={(event) => {
+                change();
+                animateInteraction(event.currentTarget.querySelector("svg"), {
+                  rotate: -20,
+                });
+              }}
               lang={lang === "ar" ? "en" : "ar"}
               aria-label={t.switchLanguageLabel}
             >
@@ -77,7 +109,7 @@ export function Shell({
         </div>
       </header>
       <main>{children}</main>
-      <footer className="footer mx-auto mt-auto flex w-[calc(100%-40px)] max-w-[1120px] flex-col gap-1 border-t border-neutral-200 py-6 text-xs text-neutral-500 sm:w-[calc(100%-56px)] sm:flex-row sm:justify-between">
+      <footer className="footer mx-auto mt-auto flex w-[calc(100%-40px)] max-w-[1120px] flex-col gap-1 border-t border-neutral-200 dark:border-neutral-700 py-6 text-xs text-neutral-500 dark:text-neutral-400 sm:w-[calc(100%-56px)] sm:flex-row sm:justify-between">
         <span>© 2026 {t.brand}</span>
         <span>{t.footer}</span>
       </footer>

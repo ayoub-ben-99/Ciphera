@@ -77,7 +77,13 @@
     "tipShort": "استخدم مدير كلمات مرور لحفظ كلماتك، وفعّل المصادقة الثنائية.",
     "navigation": "الأدوات",
     "githubLabel": "مستودع المشروع على GitHub (يفتح في نافذة جديدة)",
-    "switchLanguageLabel": "Change language to English"
+    "switchLanguageLabel": "Change language to English",
+    "favorites": "المفضلة",
+    "addFavorite": "إضافة إلى المفضلة",
+    "removeFavorite": "إزالة من المفضلة",
+    "emptyFavorites": "لا توجد شفرات مفضلة تطابق هذا التصنيف.",
+    "darkMode": "تفعيل الوضع الداكن",
+    "lightMode": "تفعيل الوضع الفاتح"
   },
   "ciphers": {
     "atbash": {

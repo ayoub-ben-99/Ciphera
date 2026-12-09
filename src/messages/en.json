@@ -77,7 +77,13 @@
     "tipShort": "Use a password manager and enable two-factor authentication.",
     "navigation": "Tools",
     "githubLabel": "Project on GitHub (opens in a new tab)",
-    "switchLanguageLabel": "تغيير اللغة إلى العربية"
+    "switchLanguageLabel": "تغيير اللغة إلى العربية",
+    "favorites": "Favorites",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "emptyFavorites": "No favorite ciphers match this filter.",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode"
   },
   "ciphers": {
     "atbash": {
