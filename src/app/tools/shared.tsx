@@ -47,12 +47,34 @@ export function Shell({
             aria-label={t.brand}
           >
             <span
-              className="brand-mark flex h-7 w-7 items-center gap-[3px] [&_span]:w-[5px] [&_span]:rounded-full [&_span]:bg-neutral-800 dark:[&_span]:bg-neutral-100 [&_span]:h-3 [&_span:nth-child(2)]:h-6"
+              className="brand-mark grid size-10 shrink-0 place-items-center rounded-[13px] bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
               aria-hidden="true"
             >
-              <span />
-              <span />
-              <span />
+              <svg viewBox="0 0 32 32" fill="none" className="size-7">
+                <path
+                  d="M11 14v-3a5 5 0 0 1 10 0v3"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+                <rect
+                  x="8.5"
+                  y="14"
+                  width="15"
+                  height="11"
+                  rx="3"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                />
+                <circle cx="16" cy="18.5" r="1.3" fill="currentColor" />
+                <path
+                  d="M16 20v1.5M5 10l-2 3 2 3M27 10l2 3-2 3"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </span>
             <span>
               {t.brand}

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Icon } from "./Icon";
 import { animateInteraction } from "./motion";
@@ -34,10 +34,50 @@ export function PasswordTool() {
     symbols: true,
   });
   const [password, setPassword] = useState("");
+  const [revealed, setRevealed] = useState(true);
+  const [displayedPassword, setDisplayedPassword] = useState("");
   const [copied, setCopied] = useState(false);
-  const copiedRef = useRef<HTMLSpanElement>(null);
+  const copyContentRef = useRef<HTMLSpanElement>(null);
+  const [copyCount, setCopyCount] = useState(0);
   const [notice, setNotice] = useState<keyof UIStrings | null>(null);
   const [generatedEntropy, setGeneratedEntropy] = useState<number | null>(null);
+  // Animate display only; the actual generated password is never modified.
+  useLayoutEffect(() => {
+    if (!password) {
+      setDisplayedPassword("");
+      return;
+    }
+    const finalText = revealed ? password : "*".repeat(password.length);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplayedPassword(finalText);
+      return;
+    }
+    const symbols = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789@#$%&*";
+    const animation = { progress: 0 };
+    setDisplayedPassword("*".repeat(password.length));
+    const tween = gsap.to(animation, {
+      progress: 1,
+      duration: 0.85,
+      ease: "none",
+      onUpdate: () => {
+        const settled = Math.floor(animation.progress * password.length);
+        let frame = "";
+        for (let i = 0; i < password.length; i++) {
+          frame +=
+            i < settled
+              ? finalText[i]
+              : Math.random() < 0.5
+                ? "*"
+                : symbols[Math.floor(Math.random() * symbols.length)];
+        }
+        setDisplayedPassword(frame);
+      },
+      onComplete: () => setDisplayedPassword(finalText),
+    });
+    return () => {
+      tween.kill();
+    };
+  }, [password, revealed]);
   useEffect(() => {
     if (
       !password ||
@@ -81,20 +121,38 @@ export function PasswordTool() {
     return () => ctx.revert();
   }, [password]);
   useEffect(() => {
-    if (!copied) return;
+    if (!copyCount) return;
+    const content = copyContentRef.current;
     if (
-      copiedRef.current &&
+      content &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       gsap.fromTo(
-        copiedRef.current,
-        { opacity: 0, y: 8, scale: 0.95 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.4)" },
+        content,
+        { opacity: 0, y: copied ? 6 : -6, scale: 0.95 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.3,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        },
       );
     }
-    const timer = window.setTimeout(() => setCopied(false), 2200);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
+    if (!copied)
+      return () => {
+        if (content) gsap.killTweensOf(content);
+      };
+    const timer = window.setTimeout(() => {
+      setCopied(false);
+      setNotice((current) => (current === "copied" ? null : current));
+    }, 2200);
+    return () => {
+      window.clearTimeout(timer);
+      if (content) gsap.killTweensOf(content);
+    };
+  }, [copied, copyCount]);
   function generate() {
     const selected = groups.filter((id) => options[id]);
     if (!selected.length) {
@@ -119,6 +177,7 @@ export function PasswordTool() {
     const result = await copyText(password);
     setNotice(result);
     setCopied(result === "copied");
+    if (result === "copied") setCopyCount((count) => count + 1);
   }
   const strength =
     generatedEntropy === null
@@ -156,29 +215,6 @@ export function PasswordTool() {
               </div>
             </div>
             <div className="password-output relative mb-7 rounded-[18px] border border-[#e9e9e9] dark:border-neutral-700 bg-[#f5f5f5] dark:bg-neutral-800 p-5">
-              {copied && (
-                <span
-                  ref={copiedRef}
-                  role="status"
-                  className="absolute end-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-neutral-900 px-3 py-2 text-xs font-semibold text-white shadow-lg"
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="size-4"
-                  >
-                    <path
-                      d="m3 8 3 3 7-7"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  {t.copied}
-                </span>
-              )}
               <div className="output-label flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
                 <span
                   className={`size-[7px] rounded-full ${password ? "bg-[#404040]" : "bg-neutral-300"}`}
@@ -194,18 +230,50 @@ export function PasswordTool() {
                       : "text-neutral-800 dark:text-neutral-100"
                   }
                 >
-                  {password || "•••• •••• •••• ••••"}
+                  <span aria-hidden="true">
+                    {password ? displayedPassword : "•••• •••• •••• ••••"}
+                  </span>
+                  <span className="sr-only">
+                    {password
+                      ? revealed
+                        ? password
+                        : t.passwordHidden
+                      : t.waiting}
+                  </span>
                 </output>
-                <button
-                  className="copy-button inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 text-xs font-semibold transition hover:bg-neutral-100 dark:hover:bg-neutral-800 max-sm:[&_span]:hidden motion-reduce:transition-none"
-                  onClick={copy}
-                  disabled={!password}
-                  aria-label={t.copy}
-                  title={t.copy}
-                >
-                  <Icon name="copy" />
-                  <span>{t.copy}</span>
-                </button>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      setRevealed((current) => !current);
+                      animateInteraction(
+                        event.currentTarget.querySelector("svg"),
+                      );
+                    }}
+                    disabled={!password}
+                    aria-pressed={revealed}
+                    aria-label={revealed ? t.hidePassword : t.showPassword}
+                    title={revealed ? t.hidePassword : t.showPassword}
+                    className="grid size-[42px] place-items-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 disabled:opacity-40 motion-reduce:transition-none"
+                  >
+                    <Icon name={revealed ? "eye-off" : "eye"} />
+                  </button>
+                  <button
+                    className="copy-button inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 text-xs font-semibold transition hover:bg-neutral-100 dark:hover:bg-neutral-800 motion-reduce:transition-none"
+                    onClick={copy}
+                    disabled={!password}
+                    aria-label={copied ? t.copied : t.copy}
+                    title={copied ? t.copied : t.copy}
+                  >
+                    <span
+                      ref={copyContentRef}
+                      className="inline-flex items-center gap-2 whitespace-nowrap"
+                    >
+                      <Icon name={copied ? "check" : "copy"} />
+                      <span>{copied ? t.copied : t.copy}</span>
+                    </span>
+                  </button>
+                </div>
               </div>
               <div className="strength-row flex items-center gap-2.5 border-t border-[#e3e3e3] dark:border-neutral-700 pt-3 text-[11px] text-neutral-500 dark:text-neutral-400 [&_strong]:ms-auto [&_strong]:font-semibold [&_strong]:text-neutral-600 dark:[&_strong]:text-neutral-300">
                 <span>{t.strength}</span>

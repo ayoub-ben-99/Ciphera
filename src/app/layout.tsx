@@ -3,7 +3,7 @@ import "./globals.css";
 import { LocaleProvider } from "../i18n/LocaleProvider";
 
 export const metadata: Metadata = {
-  title: "أثر | كلمات المرور والتشفير",
+  title: "سيفرا | كلمات المرور والتشفير",
   description: "أنشئ كلمات مرور قوية واستكشف عالم التشفير داخل متصفحك.",
 };
 export default function RootLayout({

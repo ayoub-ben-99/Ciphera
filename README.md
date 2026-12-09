@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="docs/athar-cover.svg" alt="Athar: privacy tools, made simple" width="100%" />
-  <h1>Athar</h1>
+  <img src="docs/athar-cover.svg" alt="Ciphera: privacy tools, made simple" width="100%" />
+  <h1>Ciphera</h1>
   <p><strong>Generate stronger passwords. Explore the art of ciphers.</strong></p>
   <p>A bilingual, browser-based workspace for privacy tools and cryptography education.</p>
 </div>
@@ -9,7 +9,7 @@
 
 ## Overview
 
-Athar brings two tools together in a minimal, monochrome interface: a password generator and an interactive cipher explorer. Passwords and cipher operations are processed in your browser; the app does not send your text to a server for processing.
+Ciphera brings two tools together in a minimal, monochrome interface: a password generator and an interactive cipher explorer. Passwords and cipher operations are processed in your browser; the app does not send your text to a server for processing.
 
 ### ◉ Password generator
 
