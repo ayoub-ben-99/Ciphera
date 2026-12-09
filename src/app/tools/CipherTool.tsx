@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ciphers, type Cipher } from "./ciphers";
 import { CipherArtwork } from "./CipherArtwork";
 import { Icon } from "./Icon";
+import { AnimatedText } from "./AnimatedText";
 import { animateInteraction } from "./motion";
 import { SegmentedControl } from "./SegmentedControl";
 import { Shell, useIntro, copyText } from "./shared";
@@ -178,7 +179,9 @@ export function CipherTool() {
           <span className="eyebrow text-[11px] font-semibold tracking-wider text-neutral-500 dark:text-neutral-400">
             02 / {t.cipher}
           </span>
-          <h1>{t.introCipher}</h1>
+          <h1>
+            <AnimatedText text={t.introCipher} />
+          </h1>
           <p>{t.cipherDesc}</p>
         </div>
         <section>

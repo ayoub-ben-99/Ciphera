@@ -2,7 +2,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Icon } from "./Icon";
-import { animateInteraction } from "./motion";
+import { animateInteraction, scrambleText } from "./motion";
+import { AnimatedText } from "./AnimatedText";
 import { Shell, useIntro, copyText } from "./shared";
 import { useLang, type UIStrings } from "../../i18n/LocaleProvider";
 
@@ -41,42 +42,13 @@ export function PasswordTool() {
   const [copyCount, setCopyCount] = useState(0);
   const [notice, setNotice] = useState<keyof UIStrings | null>(null);
   const [generatedEntropy, setGeneratedEntropy] = useState<number | null>(null);
-  // Animate display only; the actual generated password is never modified.
+  // The animation changes only the displayed characters, not the password itself.
   useLayoutEffect(() => {
     if (!password) {
       setDisplayedPassword("");
       return;
     }
-    const finalText = revealed ? password : "*".repeat(password.length);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplayedPassword(finalText);
-      return;
-    }
-    const symbols = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789@#$%&*";
-    const animation = { progress: 0 };
-    setDisplayedPassword("*".repeat(password.length));
-    const tween = gsap.to(animation, {
-      progress: 1,
-      duration: 0.85,
-      ease: "none",
-      onUpdate: () => {
-        const settled = Math.floor(animation.progress * password.length);
-        let frame = "";
-        for (let i = 0; i < password.length; i++) {
-          frame +=
-            i < settled
-              ? finalText[i]
-              : Math.random() < 0.5
-                ? "*"
-                : symbols[Math.floor(Math.random() * symbols.length)];
-        }
-        setDisplayedPassword(frame);
-      },
-      onComplete: () => setDisplayedPassword(finalText),
-    });
-    return () => {
-      tween.kill();
-    };
+    return scrambleText(password, setDisplayedPassword, { masked: !revealed });
   }, [password, revealed]);
   useEffect(() => {
     if (
@@ -197,7 +169,9 @@ export function PasswordTool() {
           <span className="eyebrow text-[11px] font-semibold tracking-wider text-neutral-500 dark:text-neutral-400">
             01 / {t.password}
           </span>
-          <h1>{t.introPass}</h1>
+          <h1>
+            <AnimatedText text={t.introPass} />
+          </h1>
           <p>{t.passDesc}</p>
         </div>
         <div className="password-layout mx-auto max-w-[720px]">
