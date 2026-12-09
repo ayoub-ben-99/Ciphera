@@ -270,15 +270,6 @@ export function PasswordTool() {
                 </strong>
               </div>
             </div>
-            <div className="settings-heading mb-5 flex items-center justify-between gap-3 [&_h3]:text-[15px] [&_h3]:font-semibold [&_p]:mt-1 [&_p]:text-xs [&_p]:text-neutral-500 dark:[&_p]:text-neutral-400">
-              <div>
-                <h3>{t.settings}</h3>
-                <p>{t.settingsDesc}</p>
-              </div>
-              <div className="settings-icon grid size-[38px] place-items-center rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400">
-                <Icon name="refresh" />
-              </div>
-            </div>
             <div className="length-heading flex items-center justify-between text-[13px] font-semibold">
               <label htmlFor="length">{t.length}</label>
               <span className="length-value rounded-full bg-neutral-100 dark:bg-neutral-800 px-3 py-1 text-xs font-normal text-neutral-500 dark:text-neutral-400 [&_strong]:text-base [&_strong]:text-neutral-800 dark:[&_strong]:text-neutral-100">
@@ -315,21 +306,6 @@ export function PasswordTool() {
             >
               <span>8</span>
               <span>64</span>
-            </div>
-            <div className="presets mt-4 flex gap-2" aria-label={t.quickLength}>
-              {[12, 16, 20, 32].map((n) => (
-                <button
-                  key={n}
-                  onClick={(event) => {
-                    setLength(n);
-                    animateInteraction(event.currentTarget);
-                  }}
-                  className={`min-h-[34px] min-w-11 rounded-full border px-3 font-mono text-xs font-semibold transition-colors ${length === n ? "border-neutral-800 bg-neutral-800 dark:bg-neutral-100 text-white dark:text-neutral-900 dark:border-neutral-100 dark:hover:bg-white" : "border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"}`}
-                  aria-pressed={length === n}
-                >
-                  {n}
-                </button>
-              ))}
             </div>
             <div className="options-heading mt-6 mb-2.5 text-[13px] font-semibold">
               {t.options}

@@ -15,7 +15,7 @@ Ciphera brings two tools together in a minimal, monochrome interface: a password
 
 - Generate random passwords using the browser's cryptographic random number generator.
 - Choose a length from 8 to 64 characters and include uppercase letters, lowercase letters, numbers, and symbols.
-- Use length presets, view an estimated strength indicator, and copy the result.
+- View an estimated strength indicator and copy the result.
 
 ### ◇ Cipher explorer
 

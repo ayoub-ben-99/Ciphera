@@ -5,10 +5,10 @@ import { scrambleText } from "./motion";
 /** Accessible static label with a decorative scramble layer. */
 export function AnimatedText({
   text,
-  interval,
+  duration,
 }: {
   text: string;
-  interval?: number;
+  duration?: number;
 }) {
   const visual = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -22,9 +22,13 @@ export function AnimatedText({
         return;
       }
       cancel();
-      cancel = scrambleText(text, (frame) => {
-        node.textContent = frame;
-      });
+      cancel = scrambleText(
+        text,
+        (frame) => {
+          node.textContent = frame;
+        },
+        { duration },
+      );
     };
     const onPreferenceChange = () => {
       if (preference.matches) {
@@ -34,14 +38,12 @@ export function AnimatedText({
     };
     play();
     preference.addEventListener("change", onPreferenceChange);
-    const timer = interval ? window.setInterval(play, interval) : undefined;
     return () => {
-      if (timer !== undefined) window.clearInterval(timer);
       preference.removeEventListener("change", onPreferenceChange);
       cancel();
       node.textContent = text;
     };
-  }, [text, interval]);
+  }, [text, duration]);
   return (
     <span aria-label={text}>
       <span aria-hidden="true" ref={visual}>
