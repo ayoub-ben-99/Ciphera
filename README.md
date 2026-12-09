@@ -68,6 +68,7 @@ npm run dev        # Start the development server
 npm run build      # Create a production build
 npm run start      # Run the production build
 npm run typecheck  # Check TypeScript types
+npm test           # Run cipher regression tests
 ```
 
 ## Project structure
