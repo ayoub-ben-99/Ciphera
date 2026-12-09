@@ -68,7 +68,7 @@ export function Shell({
               </svg>
             </span>
             <span>
-              <AnimatedText text={t.brand} interval={5000} />
+              <AnimatedText text={t.brand} duration={5} />
               <small>{t.tag}</small>
             </span>
           </Link>
