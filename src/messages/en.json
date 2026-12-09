@@ -180,5 +180,9 @@
         "3": "The output includes the iteration count, salt and hash."
       }
     }
+  },
+  "Metadata": {
+    "title": "Sifra | Passwords and Encryption",
+    "description": "Create strong passwords and explore encryption right in your browser."
   }
 }

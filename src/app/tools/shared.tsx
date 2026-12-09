@@ -147,7 +147,7 @@ export function Shell({
     >
       <header
         ref={headerRef}
-        className="header relative z-30 border-b border-neutral-200 dark:border-neutral-700 bg-white/95 dark:bg-neutral-900/95"
+        className="header relative z-30 "
       >
         <div className="header-inner mx-auto flex max-w-[1200px] min-h-20 items-center gap-3 px-5 sm:gap-12 sm:px-7">
           <Link
@@ -184,7 +184,7 @@ export function Shell({
             navigation
             label={t.navigation}
             value={active}
-            className="hidden sm:flex sm:w-auto sm:min-w-[290px]"
+            className="hidden  sm:flex sm:w-auto sm:min-w-[290px]"
             items={[
               { value: "password", label: t.password, href: "/" },
               { value: "cipher", label: t.cipher, href: "/ciphers" },
