@@ -43,6 +43,7 @@
   --ink-placeholder: #a3a3a3;
   --strength-low: #999999;
   --overlay: #000000;
+  --code-glow: rgb(115 115 115 / 0.1);
   --scrollbar-thumb: #262626;
   --scrollbar-track: #f5f5f5;
 }
@@ -89,6 +90,7 @@
   --ink-placeholder: #a3a3a3;
   --strength-low: #999999;
   --overlay: #000000;
+  --code-glow: rgb(212 212 212 / 0.09);
   --scrollbar-thumb: #a3a3a3;
   --scrollbar-track: #171717;
 }

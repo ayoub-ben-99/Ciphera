@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SegmentedControl } from "./SegmentedControl";
+import { CodeBackground } from "./CodeBackground";
 import gsap from "gsap";
 import { Icon } from "./Icon";
 import { animateInteraction } from "@/lib/motion";
@@ -142,13 +143,11 @@ export function Shell({
   }, [menuOpen]);
   return (
     <div
-      className="workspace min-h-screen flex flex-col bg-canvas text-ink-main text-[15px] leading-relaxed [&_button]:cursor-pointer [&_a]:cursor-pointer [&_button:disabled]:opacity-50 [&_button:disabled]:cursor-not-allowed [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-contrast [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-contrast [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-contrast [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-contrast"
+      className="workspace relative isolate min-h-screen flex flex-col bg-canvas text-ink-main text-[15px] leading-relaxed [&_button]:cursor-pointer [&_a]:cursor-pointer [&_button:disabled]:opacity-50 [&_button:disabled]:cursor-not-allowed [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-contrast [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-contrast [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-contrast [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-contrast"
       dir={lang === "ar" ? "rtl" : "ltr"}
     >
-      <header
-        ref={headerRef}
-        className="header relative z-30"
-      >
+      <CodeBackground />
+      <header ref={headerRef} className="header relative z-30">
         <div className="header-inner mx-auto flex max-w-[1200px] min-h-20 items-center gap-3 px-5 sm:gap-12 sm:px-7">
           <Link
             href="/"
@@ -317,8 +316,8 @@ export function Shell({
           </div>
         )}
       </header>
-      <main>{children}</main>
-      <footer className="footer mx-auto mt-auto flex w-[calc(100%-40px)] max-w-[1120px] flex-col gap-1 border-t border-border py-6 text-xs text-ink-muted sm:w-[calc(100%-56px)] sm:flex-row sm:justify-between">
+      <main className="relative z-10">{children}</main>
+      <footer className="footer relative z-10 mx-auto mt-auto flex w-[calc(100%-40px)] max-w-[1120px] flex-col gap-1 border-t border-border py-6 text-xs text-ink-muted sm:w-[calc(100%-56px)] sm:flex-row sm:justify-between">
         <span>© 2026 {t.brand}</span>
         <span>{t.footer}</span>
       </footer>
