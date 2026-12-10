@@ -90,7 +90,6 @@ export function CipherTool() {
             <div className="flex w-full flex-wrap items-center gap-2 md:w-auto">
               <SegmentedControl
                 label={t.collection}
-                darkActive
                 value={filter}
                 className="w-full sm:w-auto [&_[data-segment]]:min-w-max [&_[data-segment]]:px-2.5"
                 items={(["all", "historical", "modern", "hash"] as const).map(

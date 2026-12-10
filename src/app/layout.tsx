@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
 import "./globals.css";
 import { LocaleProvider } from "../i18n/LocaleProvider";
+import { generateMetadata } from "@/i18n/generateMetadata";
 
-export const metadata: Metadata = {
-  title: "سيفرا | كلمات المرور والتشفير",
-  description: "أنشئ كلمات مرور قوية واستكشف عالم التشفير داخل متصفحك.",
-};
+export { generateMetadata };
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
