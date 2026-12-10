@@ -31,11 +31,11 @@ Create a password locally, with just the controls you need.
 
 Explore the history and mechanics of eight algorithms, then try them in an interactive dialog.
 
-| Category | Algorithms |
-| :--- | :--- |
-| Historical | Atbash, Caesar, Vigenère, Rail Fence, One-Time Pad |
-| Modern | AES-256-GCM |
-| Hashing & key derivation | SHA-256, PBKDF2-SHA256 |
+| Category                 | Algorithms                                         |
+| :----------------------- | :------------------------------------------------- |
+| Historical               | Atbash, Caesar, Vigenère, Rail Fence, One-Time Pad |
+| Modern                   | AES-256-GCM                                        |
+| Hashing & key derivation | SHA-256, PBKDF2-SHA256                             |
 
 Cipher descriptions are available in Arabic and English. The substitution examples operate on printable ASCII; characters outside that range remain unchanged.
 
@@ -66,23 +66,24 @@ Open [localhost:3000](http://localhost:3000) in your browser.
 
 ### Commands
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Run the production build |
-| `npm run typecheck` | Check TypeScript types |
-| `npm test` | Run cipher regression tests |
+| Command             | Description                  |
+| :------------------ | :--------------------------- |
+| `npm run dev`       | Start the development server |
+| `npm run build`     | Create a production build    |
+| `npm run start`     | Run the production build     |
+| `npm run typecheck` | Check TypeScript types       |
+| `npm run lint`      | Check code with ESLint       |
+| `npm test`          | Run cipher and password regression tests  |
 
 ## Built with
 
-| Technology | Purpose |
-| :--- | :--- |
-| [Next.js](https://nextjs.org/) · [React](https://react.dev/) | App Router and user interface |
-| [TypeScript](https://www.typescriptlang.org/) | Type-safe application code |
-| [Tailwind CSS](https://tailwindcss.com/) | Responsive styling |
-| [next-intl](https://next-intl.dev/) | Arabic and English translations |
-| [GSAP](https://gsap.com/) | Interface animations |
+| Technology                                                                        | Purpose                                    |
+| :-------------------------------------------------------------------------------- | :----------------------------------------- |
+| [Next.js](https://nextjs.org/) · [React](https://react.dev/)                      | App Router and user interface              |
+| [TypeScript](https://www.typescriptlang.org/)                                     | Type-safe application code                 |
+| [Tailwind CSS](https://tailwindcss.com/)                                          | Responsive styling                         |
+| [next-intl](https://next-intl.dev/)                                               | Arabic and English translations            |
+| [GSAP](https://gsap.com/)                                                         | Interface animations                       |
 | [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) | Secure randomness, encryption, and hashing |
 
 <details>
@@ -90,10 +91,16 @@ Open [localhost:3000](http://localhost:3000) in your browser.
 
 ```text
 src/
-├── app/                 # Routes, metadata, and application icon
-│   └── tools/           # Generator, cipher registry, shared UI, and SVG artwork
+├── app/                 # Routes, layout, global styles, and application icon
+├── components/          # Shared interface elements and application shell
+├── features/
+│   ├── ciphers/         # Cipher explorer, dialog, artwork, and algorithms
+│   └── password/        # Password generator UI and generation logic
+├── hooks/               # Shared React hooks
 ├── i18n/                # Locale provider
+├── lib/                 # Shared clipboard and animation utilities
 └── messages/            # Arabic and English JSON translations
+tests/                   # Cipher and password regression tests
 docs/                    # README artwork
 ```
 

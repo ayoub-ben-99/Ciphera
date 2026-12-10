@@ -1,6 +1,6 @@
 import "./globals.css";
 import { LocaleProvider } from "../i18n/LocaleProvider";
-import { generateMetadata } from "./tools/generateMetadata";
+import { generateMetadata } from "@/i18n/generateMetadata";
 
 export { generateMetadata };
 

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { SegmentedControl } from "./SegmentedControl";
 import gsap from "gsap";
 import { Icon } from "./Icon";
-import { animateInteraction } from "./motion";
-import type { UIStrings } from "../../i18n/LocaleProvider";
+import { animateInteraction } from "@/lib/motion";
+import type { UIStrings } from "@/i18n/LocaleProvider";
 
 export function Shell({
   children,
@@ -324,33 +324,4 @@ export function Shell({
       </footer>
     </div>
   );
-}
-export function useIntro(ref: React.RefObject<HTMLDivElement | null>) {
-  useEffect(() => {
-    if (
-      !ref.current ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const ctx = gsap.context(() => {
-      gsap.from(".reveal", {
-        y: 20,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, [ref]);
-}
-
-/** Clipboard access can fail in insecure contexts or when permission is denied. */
-export async function copyText(text: string): Promise<"copied" | "copyError"> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return "copied";
-  } catch {
-    return "copyError";
-  }
 }

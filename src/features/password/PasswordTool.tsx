@@ -1,28 +1,17 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Icon } from "./Icon";
-import { animateInteraction, scrambleText } from "./motion";
-import { AnimatedText } from "./AnimatedText";
-import { Shell, useIntro, copyText } from "./shared";
-import { useLang, type UIStrings } from "../../i18n/LocaleProvider";
+import { generatePassword, groups } from "./generator";
+import { Icon } from "@/components/Icon";
+import { animateInteraction, scrambleText } from "@/lib/motion";
+import { PageHeading } from "@/components/PageHeading";
+import { StatusMessage } from "@/components/StatusMessage";
+import { PrimaryButton } from "@/components/PrimaryButton";
+import { Shell } from "@/components/Shell";
+import { useIntro } from "@/hooks/useIntro";
+import { copyText } from "@/lib/clipboard";
+import { useLang, type UIStrings } from "@/i18n/LocaleProvider";
 
-const chars = {
-  upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-  lower: "abcdefghijklmnopqrstuvwxyz",
-  numbers: "0123456789",
-  symbols: "!@#$%^&*()-_=+[]{}",
-};
-type Group = keyof typeof chars;
-const groups: Group[] = ["upper", "lower", "numbers", "symbols"];
-function randomIndex(max: number) {
-  const limit = Math.floor(0x100000000 / max) * max;
-  const a = new Uint32Array(1);
-  do {
-    crypto.getRandomValues(a);
-  } while (a[0] >= limit);
-  return a[0] % max;
-}
 export function PasswordTool() {
   const { lang, t, change } = useLang();
   const root = useRef<HTMLDivElement>(null);
@@ -126,23 +115,14 @@ export function PasswordTool() {
     };
   }, [copied, copyCount]);
   function generate() {
-    const selected = groups.filter((id) => options[id]);
-    if (!selected.length) {
+    const generated = generatePassword(length, options);
+    if (!generated) {
       setNotice("choose");
       return;
     }
-    const pool = selected.map((id) => chars[id]).join("");
-    const result = selected.map(
-      (id) => chars[id][randomIndex(chars[id].length)],
-    );
-    while (result.length < length) result.push(pool[randomIndex(pool.length)]);
-    for (let i = result.length - 1; i > 0; i--) {
-      const j = randomIndex(i + 1);
-      [result[i], result[j]] = [result[j], result[i]];
-    }
     setCopied(false);
-    setPassword(result.join(""));
-    setGeneratedEntropy(length * Math.log2(pool.length));
+    setPassword(generated.password);
+    setGeneratedEntropy(generated.entropy);
     setNotice("generatedNotice");
   }
   async function copy() {
@@ -165,15 +145,12 @@ export function PasswordTool() {
         className="page password-page mx-auto w-[calc(100%-40px)] max-w-[1120px] py-11 sm:w-[calc(100%-56px)] sm:py-16 lg:pt-[76px] lg:pb-24"
         ref={root}
       >
-        <div className="page-heading reveal mb-9 max-w-[690px] [&_h1]:my-3 [&_h1]:text-[32px] [&_h1]:font-normal [&_h1]:leading-snug [&_h1]:tracking-tight sm:[&_h1]:text-5xl [&_p]:text-[15px] [&_p]:leading-relaxed [&_p]:text-neutral-500 dark:[&_p]:text-neutral-400">
-          <span className="eyebrow text-[11px] font-semibold tracking-wider text-neutral-500 dark:text-neutral-400">
-            01 / {t.password}
-          </span>
-          <h1>
-            <AnimatedText text={t.introPass} />
-          </h1>
-          <p>{t.passDesc}</p>
-        </div>
+        <PageHeading
+          number="01"
+          section={t.password}
+          title={t.introPass}
+          description={t.passDesc}
+        />
         <div className="password-layout mx-auto max-w-[720px]">
           <section className="panel generator reveal rounded-3xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-5 pt-6 pb-5 shadow-sm sm:px-8 sm:pt-8">
             <div className="generator-top mb-5 flex items-center justify-between gap-4 [&_h2]:text-xl [&_h2]:font-semibold">
@@ -362,10 +339,7 @@ export function PasswordTool() {
                 </label>
               ))}
             </div>
-            <button
-              className="primary-button relative mt-5 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-neutral-800 bg-neutral-800 dark:bg-neutral-100 dark:border-neutral-100 px-5 py-3 text-sm font-semibold text-white dark:text-neutral-900 dark:hover:bg-white transition hover:bg-neutral-700 hover:shadow-lg disabled:opacity-50 motion-reduce:transition-none"
-              onClick={generate}
-            >
+            <PrimaryButton onClick={generate}>
               <Icon name="refresh" />
               {t.generate}
               <span
@@ -374,13 +348,8 @@ export function PasswordTool() {
               >
                 <Icon name="arrow" />
               </span>
-            </button>
-            <p
-              className="status mt-2 min-h-5 text-xs text-neutral-600 dark:text-neutral-300"
-              role="status"
-            >
-              {notice ? t[notice] : ""}
-            </p>
+            </PrimaryButton>
+            <StatusMessage>{notice ? t[notice] : ""}</StatusMessage>
           </section>
         </div>
       </div>

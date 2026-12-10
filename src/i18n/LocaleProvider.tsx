@@ -11,7 +11,7 @@ import en from "../messages/en.json";
 
 type Lang = "ar" | "en";
 export type UIStrings = { [K in keyof typeof ar.ui]: string };
-type CipherText = {
+export type CipherText = {
   year: string;
   inventor: string;
   story: string;
