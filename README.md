@@ -106,6 +106,10 @@ docs/                    # README artwork
 
 </details>
 
+## Theme
+
+The light and dark palettes live in `src/app/globals.css`: edit the semantic variables in `:root` and `.dark` to update the interface. Tailwind utilities use these values through `@theme inline`; the existing theme switch stores the preference locally.
+
 ## Privacy and cryptography
 
 The app uses `crypto.getRandomValues` for password generation and the Web Crypto API for AES-GCM, SHA-256, and PBKDF2. AES derives a key from a passphrase with PBKDF2-SHA256, a random salt, and 600,000 iterations. A random IV is used for each encryption. Keep your passphrase and encrypted output safe: losing the passphrase means the data cannot be recovered by the app.

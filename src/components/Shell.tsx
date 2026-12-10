@@ -142,21 +142,21 @@ export function Shell({
   }, [menuOpen]);
   return (
     <div
-      className="workspace min-h-screen flex flex-col bg-[#f7f7f7] dark:bg-neutral-950 text-neutral-800 dark:text-neutral-100 text-[15px] leading-relaxed [&_button]:cursor-pointer [&_a]:cursor-pointer [&_button:disabled]:opacity-50 [&_button:disabled]:cursor-not-allowed [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-neutral-900 dark:[&_button:focus-visible]:outline-white [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-neutral-900 dark:[&_a:focus-visible]:outline-white [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-neutral-900 dark:[&_input:focus-visible]:outline-white [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-neutral-900 dark:[&_textarea:focus-visible]:outline-white"
+      className="workspace min-h-screen flex flex-col bg-canvas text-ink-main text-[15px] leading-relaxed [&_button]:cursor-pointer [&_a]:cursor-pointer [&_button:disabled]:opacity-50 [&_button:disabled]:cursor-not-allowed [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-contrast [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-contrast [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-contrast [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-contrast"
       dir={lang === "ar" ? "rtl" : "ltr"}
     >
       <header
         ref={headerRef}
-        className="header relative z-30 "
+        className="header relative z-30"
       >
         <div className="header-inner mx-auto flex max-w-[1200px] min-h-20 items-center gap-3 px-5 sm:gap-12 sm:px-7">
           <Link
             href="/"
-            className="brand flex items-center gap-3 text-lg font-bold leading-tight whitespace-nowrap [&_small]:block [&_small]:text-[10px] [&_small]:font-medium [&_small]:text-neutral-500 dark:[&_small]:text-neutral-400"
+            className="brand flex items-center gap-3 text-lg font-bold leading-tight whitespace-nowrap [&_small]:block [&_small]:text-[10px] [&_small]:font-medium [&_small]:text-ink-muted"
             aria-label={t.brand}
           >
             <span
-              className="brand-mark grid size-10 shrink-0 place-items-center text-neutral-900 dark:text-white"
+              className="brand-mark grid size-10 shrink-0 place-items-center text-contrast"
               aria-hidden="true"
             >
               <svg viewBox="0 0 40 40" fill="none" className="size-10">
@@ -184,7 +184,7 @@ export function Shell({
             navigation
             label={t.navigation}
             value={active}
-            className="hidden  sm:flex sm:w-auto sm:min-w-[290px]"
+            className="hidden sm:flex sm:w-auto sm:min-w-[290px]"
             items={[
               { value: "password", label: t.password, href: "/" },
               { value: "cipher", label: t.cipher, href: "/ciphers" },
@@ -196,7 +196,7 @@ export function Shell({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.githubLabel}
-              className="grid size-[42px] place-items-center rounded-full text-neutral-800 dark:text-neutral-100 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 motion-reduce:transition-none"
+              className="grid size-[42px] place-items-center rounded-full text-ink-main transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast motion-reduce:transition-none"
             >
               <Icon name="github" />
             </a>
@@ -208,12 +208,12 @@ export function Shell({
               }}
               aria-label={dark ? t.lightMode : t.darkMode}
               title={dark ? t.lightMode : t.darkMode}
-              className="grid size-[42px] place-items-center rounded-full text-neutral-800 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-white"
+              className="grid size-[42px] place-items-center rounded-full text-ink-main hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast"
             >
               <Icon name={dark ? "sun" : "moon"} />
             </button>
             <button
-              className="language inline-flex min-h-[42px] items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 text-xs font-semibold transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800 motion-reduce:transition-none"
+              className="language inline-flex min-h-[42px] items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-semibold transition-colors hover:bg-surface-muted motion-reduce:transition-none"
               onClick={(event) => {
                 change();
                 animateInteraction(event.currentTarget.querySelector("svg"), {
@@ -239,7 +239,7 @@ export function Shell({
                 setMenuOpen(true);
               } else closeMenu();
             }}
-            className="ms-auto grid size-11 shrink-0 place-items-center rounded-full bg-neutral-100 text-neutral-900 transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700 sm:hidden motion-reduce:transition-none"
+            className="ms-auto grid size-11 shrink-0 place-items-center rounded-full bg-surface-muted text-contrast transition-colors hover:bg-border sm:hidden motion-reduce:transition-none"
           >
             <span className="flex w-[18px] flex-col gap-1" aria-hidden="true">
               <span className="menu-line block h-0.5 w-full rounded-full bg-current" />
@@ -252,7 +252,7 @@ export function Shell({
             ref={menuRef}
             id="mobile-menu"
             inert={!menuOpen}
-            className="absolute inset-x-4 top-[calc(100%+8px)] overflow-hidden rounded-[28px] border border-neutral-200 bg-white p-3 shadow-xl dark:border-neutral-700 dark:bg-neutral-900 sm:hidden"
+            className="absolute inset-x-4 top-[calc(100%+8px)] overflow-hidden rounded-[28px] border border-border bg-surface p-3 shadow-xl sm:hidden"
             style={{ opacity: 0 }}
           >
             <nav
@@ -263,7 +263,7 @@ export function Shell({
                 href="/"
                 onClick={closeMenu}
                 aria-current={active === "password" ? "page" : undefined}
-                className={`rounded-2xl px-4 py-3 text-sm font-semibold ${active === "password" ? "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-white" : "text-neutral-600 hover:bg-neutral-50 dark:text-neutral-300 dark:hover:bg-neutral-800"}`}
+                className={`rounded-2xl px-4 py-3 text-sm font-semibold ${active === "password" ? "bg-surface-muted text-contrast" : "text-ink-secondary hover:bg-surface-subtle"}`}
               >
                 {t.password}
               </Link>
@@ -271,18 +271,18 @@ export function Shell({
                 href="/ciphers"
                 onClick={closeMenu}
                 aria-current={active === "cipher" ? "page" : undefined}
-                className={`rounded-2xl px-4 py-3 text-sm font-semibold ${active === "cipher" ? "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-white" : "text-neutral-600 hover:bg-neutral-50 dark:text-neutral-300 dark:hover:bg-neutral-800"}`}
+                className={`rounded-2xl px-4 py-3 text-sm font-semibold ${active === "cipher" ? "bg-surface-muted text-contrast" : "text-ink-secondary hover:bg-surface-subtle"}`}
               >
                 {t.cipher}
               </Link>
             </nav>
-            <div className="mobile-menu-item mt-3 flex items-center gap-2 border-t border-neutral-100 pt-3 dark:border-neutral-800">
+            <div className="mobile-menu-item mt-3 flex items-center gap-2 border-t border-surface-muted pt-3">
               <a
                 href="https://github.com/ayoub-ben-99/passwordGenerator"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t.githubLabel}
-                className="grid size-11 place-items-center rounded-full bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-white"
+                className="grid size-11 place-items-center rounded-full bg-surface-muted text-icon"
               >
                 <Icon name="github" />
               </a>
@@ -294,7 +294,7 @@ export function Shell({
                 }}
                 aria-label={dark ? t.lightMode : t.darkMode}
                 title={dark ? t.lightMode : t.darkMode}
-                className="grid size-11 place-items-center rounded-full bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-white"
+                className="grid size-11 place-items-center rounded-full bg-surface-muted text-icon"
               >
                 <Icon name={dark ? "sun" : "moon"} />
               </button>
@@ -308,7 +308,7 @@ export function Shell({
                 }}
                 lang={lang === "ar" ? "en" : "ar"}
                 aria-label={t.switchLanguageLabel}
-                className="ms-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-neutral-100 px-4 text-xs font-semibold dark:bg-neutral-800"
+                className="ms-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-muted px-4 text-xs font-semibold"
               >
                 <Icon name="globe" />
                 {t.lang}
@@ -318,7 +318,7 @@ export function Shell({
         )}
       </header>
       <main>{children}</main>
-      <footer className="footer mx-auto mt-auto flex w-[calc(100%-40px)] max-w-[1120px] flex-col gap-1 border-t border-neutral-200 dark:border-neutral-700 py-6 text-xs text-neutral-500 dark:text-neutral-400 sm:w-[calc(100%-56px)] sm:flex-row sm:justify-between">
+      <footer className="footer mx-auto mt-auto flex w-[calc(100%-40px)] max-w-[1120px] flex-col gap-1 border-t border-border py-6 text-xs text-ink-muted sm:w-[calc(100%-56px)] sm:flex-row sm:justify-between">
         <span>© 2026 {t.brand}</span>
         <span>{t.footer}</span>
       </footer>

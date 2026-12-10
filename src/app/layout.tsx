@@ -12,7 +12,7 @@ export default function RootLayout({
       suppressHydrationWarning
       lang="ar"
       dir="rtl"
-      className="[scrollbar-width:thin] [scrollbar-color:#262626_#f5f5f5] dark:[scrollbar-color:#a3a3a3_#171717]"
+      className="[scrollbar-width:thin] [scrollbar-color:var(--scrollbar-thumb)_var(--scrollbar-track)]"
     >
       <body>
         <script

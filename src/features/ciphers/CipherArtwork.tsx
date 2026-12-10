@@ -47,8 +47,7 @@ export function CipherArtwork({
           <>
             <path
               d="M75 37c-10-2-15 2-15 9v50c0 7 5 11 15 9h70c10 2 15-2 15-9V46c0-7-5-11-15-9H75Z"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <path d="M75 37c8 0 11 4 11 10v48c0 7-3 10-11 10M145 37c-8 0-11 4-11 10v48c0 7 3 10 11 10" />
             <path d="M92 57h35M92 70h35M92 83h35" opacity=".35" />
@@ -80,8 +79,7 @@ export function CipherArtwork({
               cx="110"
               cy="70"
               r="44"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <circle cx="110" cy="70" r="36" />
             <circle cx="110" cy="70" r="24" />
@@ -99,8 +97,7 @@ export function CipherArtwork({
               width="88"
               height="72"
               rx="5"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <path
               d="M66 52h88M84 34v72M102 34v72M120 34v72M138 34v72M66 70h88M66 88h88"
@@ -163,36 +160,31 @@ export function CipherArtwork({
               cx="67"
               cy="43"
               r="4"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <circle
               cx="89"
               cy="97"
               r="4"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <circle
               cx="110"
               cy="43"
               r="4"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <circle
               cx="132"
               cy="97"
               r="4"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <circle
               cx="153"
               cy="43"
               r="4"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
           </>
         )}
@@ -200,16 +192,14 @@ export function CipherArtwork({
           <>
             <path
               d="M66 42h71v57H66z"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <path d="m66 43 35 28 36-28M66 99l25-26M137 99l-26-26" />
             <circle
               cx="135"
               cy="80"
               r="14"
-              fill="#ebebeb"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-accent"
             />
             <circle cx="135" cy="80" r="5" />
             <path d="m145 90 14 14m-4-4 5-5m-10 0 4-4" strokeWidth="3" />
@@ -219,8 +209,7 @@ export function CipherArtwork({
           <>
             <path
               d="M110 24 67 39v29c0 26 17 41 43 49 26-8 43-23 43-49V39l-43-15Z"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <path
               d="M110 32 75 44v24c0 21 14 34 35 41 21-7 35-20 35-41V44l-35-12Z"
@@ -232,8 +221,7 @@ export function CipherArtwork({
               width="32"
               height="26"
               rx="5"
-              fill="#ededed"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-detail"
             />
             <path d="M100 65v-7a10 10 0 0 1 20 0v7M110 74v8" strokeWidth="2" />
           </>
@@ -242,16 +230,14 @@ export function CipherArtwork({
           <>
             <path
               d="M70 32h55l25 24v51H70z"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <path d="M125 32v24h25M81 51h29M81 61h26M81 71h19" opacity=".45" />
             <circle
               cx="121"
               cy="82"
               r="20"
-              fill="#ebebeb"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-accent"
             />
             <path
               d="m117 70-3 24m12-24-3 24m-16-16h27m-28 8h27"
@@ -267,8 +253,7 @@ export function CipherArtwork({
               width="94"
               height="57"
               rx="8"
-              fill="#f7f7f7"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-light"
             />
             <path d="M63 58h94M76 51h2M85 51h2M94 51h2" />
             <path d="M77 72h22M77 81h13M77 90h22" opacity=".5" />
@@ -276,8 +261,7 @@ export function CipherArtwork({
               cx="124"
               cy="77"
               r="14"
-              fill="#ebebeb"
-              className="dark:fill-neutral-700"
+              className="fill-art-fill-accent"
             />
             <path d="M124 69v8l6 4M116 62l2 5M132 62l-2 5M116 92l2-5M132 92l-2-5" />
           </>

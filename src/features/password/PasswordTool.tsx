@@ -152,23 +152,23 @@ export function PasswordTool() {
           description={t.passDesc}
         />
         <div className="password-layout mx-auto max-w-[720px]">
-          <section className="panel generator reveal rounded-3xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-5 pt-6 pb-5 shadow-sm sm:px-8 sm:pt-8">
+          <section className="panel generator reveal rounded-3xl border border-border bg-surface px-5 pt-6 pb-5 shadow-sm sm:px-8 sm:pt-8">
             <div className="generator-top mb-5 flex items-center justify-between gap-4 [&_h2]:text-xl [&_h2]:font-semibold">
               <div>
-                <span className="generator-overline mb-1 block text-xs text-neutral-500 dark:text-neutral-400">
+                <span className="generator-overline mb-1 block text-xs text-ink-muted">
                   {t.generator}
                 </span>
                 <h2>{t.generated}</h2>
               </div>
-              <div className="secure-badge inline-flex items-center gap-1.5 rounded-full bg-[#f1f1f1] dark:bg-neutral-800 px-3 py-2 text-[11px] font-semibold text-[#404040] dark:text-neutral-200 max-sm:[&_span]:hidden">
+              <div className="secure-badge inline-flex items-center gap-1.5 rounded-full bg-surface-badge px-3 py-2 text-[11px] font-semibold text-ink-badge max-sm:[&_span]:hidden">
                 <Icon name="shield" />
                 <span>{t.localOnly}</span>
               </div>
             </div>
-            <div className="password-output relative mb-7 rounded-[18px] border border-[#e9e9e9] dark:border-neutral-700 bg-[#f5f5f5] dark:bg-neutral-800 p-5">
-              <div className="output-label flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+            <div className="password-output relative mb-7 rounded-[18px] border border-border-output bg-surface-output p-5">
+              <div className="output-label flex items-center gap-2 text-xs text-ink-muted">
                 <span
-                  className={`size-[7px] rounded-full ${password ? "bg-[#404040]" : "bg-neutral-300"}`}
+                  className={`size-[7px] rounded-full ${password ? "bg-status-ready" : "bg-status-idle"}`}
                 />
                 {password ? t.ready : t.waiting}
               </div>
@@ -177,8 +177,8 @@ export function PasswordTool() {
                   dir="ltr"
                   className={
                     !password
-                      ? "text-neutral-400 tracking-widest"
-                      : "text-neutral-800 dark:text-neutral-100"
+                      ? "text-ink-placeholder tracking-widest"
+                      : "text-ink-main"
                   }
                 >
                   <span aria-hidden="true">
@@ -205,7 +205,7 @@ export function PasswordTool() {
                     aria-pressed={revealed}
                     aria-label={revealed ? t.hidePassword : t.showPassword}
                     title={revealed ? t.hidePassword : t.showPassword}
-                    className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full bg-white px-3 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-700 disabled:opacity-40 motion-reduce:transition-none sm:size-[42px] sm:bg-transparent sm:p-0 sm:dark:bg-transparent"
+                    className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full bg-surface px-3 text-xs font-semibold text-ink-control transition-colors hover:bg-border disabled:opacity-40 motion-reduce:transition-none sm:size-[42px] sm:bg-transparent sm:p-0"
                   >
                     <Icon name={revealed ? "eye-off" : "eye"} />
                     <span className="sm:sr-only">
@@ -213,7 +213,7 @@ export function PasswordTool() {
                     </span>
                   </button>
                   <button
-                    className="copy-button inline-flex min-h-11 min-w-0 items-center justify-center gap-2 sm:shrink-0 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 text-xs font-semibold transition hover:bg-neutral-100 dark:hover:bg-neutral-800 motion-reduce:transition-none"
+                    className="copy-button inline-flex min-h-11 min-w-0 items-center justify-center gap-2 sm:shrink-0 rounded-full border border-border bg-surface px-3 text-xs font-semibold transition hover:bg-surface-muted motion-reduce:transition-none"
                     onClick={copy}
                     disabled={!password}
                     aria-label={copied ? t.copied : t.copy}
@@ -229,13 +229,13 @@ export function PasswordTool() {
                   </button>
                 </div>
               </div>
-              <div className="strength-row flex items-center gap-2.5 border-t border-[#e3e3e3] dark:border-neutral-700 pt-3 text-[11px] text-neutral-500 dark:text-neutral-400 [&_strong]:ms-auto [&_strong]:font-semibold [&_strong]:text-neutral-600 dark:[&_strong]:text-neutral-300">
+              <div className="strength-row flex items-center gap-2.5 border-t border-border-divider pt-3 text-[11px] text-ink-muted [&_strong]:ms-auto [&_strong]:font-semibold [&_strong]:text-ink-secondary">
                 <span>{t.strength}</span>
                 <div className="strength-bars flex gap-1" aria-hidden="true">
                   {[1, 2, 3].map((n) => (
                     <i
                       key={n}
-                      className={`h-1 w-4 sm:w-[22px] rounded-full ${n > strength ? "bg-[#dedede] dark:bg-neutral-600" : strength === 3 ? "bg-[#333333] dark:bg-neutral-200" : strength === 2 ? "bg-[#666666] dark:bg-neutral-400" : "bg-[#999999]"}`}
+                      className={`h-1 w-4 sm:w-[22px] rounded-full ${n > strength ? "bg-strength-empty" : strength === 3 ? "bg-strength-strong" : strength === 2 ? "bg-strength-medium" : "bg-strength-low"}`}
                     />
                   ))}
                 </div>
@@ -252,7 +252,7 @@ export function PasswordTool() {
             </div>
             <div className="length-heading flex items-center justify-between text-[13px] font-semibold">
               <label htmlFor="length">{t.length}</label>
-              <span className="length-value rounded-full bg-neutral-100 dark:bg-neutral-800 px-3 py-1 text-xs font-normal text-neutral-500 dark:text-neutral-400 [&_strong]:text-base [&_strong]:text-neutral-800 dark:[&_strong]:text-neutral-100">
+              <span className="length-value rounded-full bg-surface-muted px-3 py-1 text-xs font-normal text-ink-muted [&_strong]:text-base [&_strong]:text-ink-main">
                 <strong>{length}</strong> {t.characters}
               </span>
             </div>
@@ -262,17 +262,17 @@ export function PasswordTool() {
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-2.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700"
+                className="pointer-events-none absolute inset-x-2.5 h-1.5 overflow-hidden rounded-full bg-border"
               >
                 <div
-                  className="absolute inset-y-0 start-0 rounded-full bg-neutral-900 dark:bg-neutral-100"
+                  className="absolute inset-y-0 start-0 rounded-full bg-contrast-soft"
                   style={{ width: `${((length - 8) / 56) * 100}%` }}
                 />
               </div>
               <input
                 id="length"
                 dir={lang === "ar" ? "rtl" : "ltr"}
-                className="relative h-6 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-neutral-900 dark:[&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:bg-transparent [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-neutral-900 dark:[&::-moz-range-thumb]:bg-white"
+                className="relative h-6 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-contrast [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-contrast [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:bg-transparent [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-contrast"
                 type="range"
                 min="8"
                 max="64"
@@ -281,7 +281,7 @@ export function PasswordTool() {
               />
             </div>
             <div
-              className="range-labels flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400"
+              className="range-labels flex justify-between font-mono text-xs text-ink-muted"
               dir={lang === "ar" ? "rtl" : "ltr"}
             >
               <span>8</span>
@@ -293,7 +293,7 @@ export function PasswordTool() {
             <div className="options-grid grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
               {groups.map((id) => (
                 <label
-                  className={`option group relative flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-neutral-900 motion-reduce:transition-none ${options[id] ? "bg-neutral-100 dark:bg-neutral-800" : "bg-neutral-50 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800"}`}
+                  className={`option group relative flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-contrast motion-reduce:transition-none ${options[id] ? "bg-surface-muted" : "bg-surface-subtle hover:bg-surface-muted"}`}
                   key={id}
                 >
                   <input
@@ -309,7 +309,7 @@ export function PasswordTool() {
                       );
                     }}
                   />
-                  <span className="option-name flex min-w-0 flex-1 flex-col gap-1 text-start text-[13px] font-semibold leading-snug [&_small]:font-mono [&_small]:text-[11px] [&_small]:font-normal [&_small]:text-neutral-500 dark:[&_small]:text-neutral-400">
+                  <span className="option-name flex min-w-0 flex-1 flex-col gap-1 text-start text-[13px] font-semibold leading-snug [&_small]:font-mono [&_small]:text-[11px] [&_small]:font-normal [&_small]:text-ink-muted">
                     {t[id]}
                     <small dir="ltr" className="self-start">
                       {
@@ -323,7 +323,7 @@ export function PasswordTool() {
                     </small>
                   </span>
                   <span
-                    className="option-check ms-auto grid size-6 shrink-0 place-items-center rounded-full bg-neutral-200 dark:bg-neutral-700 text-transparent transition-colors group-has-checked:bg-neutral-900 group-has-checked:text-white dark:group-has-checked:bg-white dark:group-has-checked:text-neutral-900 motion-reduce:transition-none [&_svg]:w-3.5"
+                    className="option-check ms-auto grid size-6 shrink-0 place-items-center rounded-full bg-border text-transparent transition-colors group-has-checked:bg-contrast group-has-checked:text-surface motion-reduce:transition-none [&_svg]:w-3.5"
                     aria-hidden="true"
                   >
                     <svg viewBox="0 0 16 16" fill="none">

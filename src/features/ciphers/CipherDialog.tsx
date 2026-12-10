@@ -116,16 +116,16 @@ export function CipherDialog({
   return (
     <dialog
       ref={dialogRef}
-      className="cipher-modal [scrollbar-width:thin] [scrollbar-color:#262626_#f5f5f5] dark:[scrollbar-color:#a3a3a3_#171717] fixed inset-0 m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[1020px] overflow-auto rounded-[20px] border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-0 text-neutral-800 dark:text-neutral-100 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm sm:max-h-[90dvh] sm:w-[calc(100%-40px)]"
+      className="cipher-modal [scrollbar-width:thin] [scrollbar-color:var(--scrollbar-thumb)_var(--scrollbar-track)] fixed inset-0 m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[1020px] overflow-auto rounded-[20px] border border-border bg-surface p-0 text-ink-main shadow-2xl backdrop:bg-overlay/60 backdrop:backdrop-blur-sm sm:max-h-[90dvh] sm:w-[calc(100%-40px)]"
       aria-labelledby="cipher-modal-title"
       onClose={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
     >
-      <div className="modal-header sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-700 bg-white/95 dark:bg-neutral-900/95 px-5 py-4 backdrop-blur-md sm:px-7 [&_h2]:mt-0.5 [&_h2]:text-start [&_h2]:text-xl [&_h2]:font-semibold">
+      <div className="modal-header sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-border bg-surface/95 px-5 py-4 backdrop-blur-md sm:px-7 [&_h2]:mt-0.5 [&_h2]:text-start [&_h2]:text-xl [&_h2]:font-semibold">
         <div>
-          <span className="modal-kicker text-[11px] text-neutral-500 dark:text-neutral-400">
+          <span className="modal-kicker text-[11px] text-ink-muted">
             {t.story}
           </span>
           <h2 id="cipher-modal-title" dir="ltr">
@@ -133,7 +133,7 @@ export function CipherDialog({
           </h2>
         </div>
         <button
-          className="modal-close grid size-[42px] shrink-0 place-items-center rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          className="modal-close grid size-[42px] shrink-0 place-items-center rounded-full border border-border bg-surface transition hover:bg-surface-muted"
           onClick={() => dialogRef.current?.close()}
           aria-label={t.close}
           autoFocus
@@ -142,19 +142,19 @@ export function CipherDialog({
         </button>
       </div>
       <div className="cipher-detail grid md:grid-cols-2">
-        <div className="detail-story bg-[#f6f6f6] dark:bg-neutral-900 p-6 md:border-e md:border-neutral-200 dark:md:border-neutral-700 sm:p-7 [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-neutral-600 dark:[&>p]:text-neutral-300 [&>h3]:text-sm [&>h3]:font-semibold [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:mb-2 [&_li]:text-sm [&_li]:leading-relaxed [&_li]:text-neutral-600 dark:[&_li]:text-neutral-300">
-          <div className="modal-art mb-6 h-[130px] overflow-hidden rounded-2xl bg-[#ebebeb] dark:bg-neutral-800 text-[#555555] dark:text-neutral-300 sm:h-[158px]">
+        <div className="detail-story bg-surface-story p-6 md:border-e md:border-border sm:p-7 [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-ink-secondary [&>h3]:text-sm [&>h3]:font-semibold [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:mb-2 [&_li]:text-sm [&_li]:leading-relaxed [&_li]:text-ink-secondary">
+          <div className="modal-art mb-6 h-[130px] overflow-hidden rounded-2xl bg-surface-art-modal text-ink-art sm:h-[158px]">
             <CipherArtwork id={selected.id} large />
           </div>
-          <span className="eyebrow text-[11px] font-semibold tracking-wider text-neutral-500 dark:text-neutral-400">
+          <span className="eyebrow text-[11px] font-semibold tracking-wider text-ink-muted">
             {t.story}
           </span>
-          <div className="detail-title my-3 flex items-center gap-3 [&_h2]:text-xl [&_h2]:font-semibold [&_span]:rounded-full [&_span]:bg-neutral-200 [&_span]:px-2 [&_span]:py-1 [&_span]:text-[11px]">
+          <div className="detail-title my-3 flex items-center gap-3 [&_h2]:text-xl [&_h2]:font-semibold [&_span]:rounded-full [&_span]:bg-border [&_span]:px-2 [&_span]:py-1 [&_span]:text-[11px]">
             <h2 dir="ltr">{selected.name}</h2>
             <span>{t[selected.kind]}</span>
           </div>
           <p>{info.story}</p>
-          <div className="detail-meta my-6 grid grid-cols-2 gap-5 border-y border-neutral-200 dark:border-neutral-700 py-4 [&_small]:block [&_small]:text-[11px] [&_small]:text-neutral-500 dark:[&_small]:text-neutral-400 [&_strong]:mt-1 [&_strong]:block [&_strong]:text-[13px]">
+          <div className="detail-meta my-6 grid grid-cols-2 gap-5 border-y border-border py-4 [&_small]:block [&_small]:text-[11px] [&_small]:text-ink-muted [&_strong]:mt-1 [&_strong]:block [&_strong]:text-[13px]">
             <div>
               <small>{t.year}</small>
               <strong>{info.year}</strong>
@@ -171,12 +171,12 @@ export function CipherDialog({
             ))}
           </ol>
           {selected.kind === "historical" && (
-            <p className="warning border-s-[3px] border-neutral-600 bg-neutral-100 dark:bg-neutral-800 p-3 text-xs! text-neutral-800! dark:text-neutral-100!">
+            <p className="warning border-s-[3px] border-ink-secondary bg-surface-muted p-3 text-xs! text-ink-main!">
               {t.warning}
             </p>
           )}
         </div>
-        <div className="detail-work p-6 sm:p-7 [&>h2]:text-xl [&>h2]:font-semibold [&>p]:text-sm [&>p]:text-neutral-500 dark:[&>p]:text-neutral-400 [&>label]:mt-4 [&>label]:mb-2 [&>label]:block [&>label]:text-[13px] [&>label]:font-semibold [&_textarea]:w-full [&_textarea]:min-h-[110px] [&_textarea]:resize-y [&_textarea]:rounded-[14px] [&_textarea]:border [&_textarea]:border-neutral-300 dark:[&_textarea]:border-neutral-600 dark:[&_textarea]:bg-neutral-800 [&_textarea]:p-3 [&_textarea]:text-sm [&_input]:w-full [&_input]:rounded-[14px] [&_input]:border [&_input]:border-neutral-300 dark:[&_input]:border-neutral-600 dark:[&_input]:bg-neutral-800 [&_input]:p-3 [&_input]:text-sm">
+        <div className="detail-work p-6 sm:p-7 [&>h2]:text-xl [&>h2]:font-semibold [&>p]:text-sm [&>p]:text-ink-muted [&>label]:mt-4 [&>label]:mb-2 [&>label]:block [&>label]:text-[13px] [&>label]:font-semibold [&_textarea]:w-full [&_textarea]:min-h-[110px] [&_textarea]:resize-y [&_textarea]:rounded-[14px] [&_textarea]:border [&_textarea]:border-border-input [&_textarea]:bg-field [&_textarea]:p-3 [&_textarea]:text-sm [&_input]:w-full [&_input]:rounded-[14px] [&_input]:border [&_input]:border-border-input [&_input]:bg-field [&_input]:p-3 [&_input]:text-sm">
           <h2>{t.lab}</h2>
           <p>{t.local}</p>
           <SegmentedControl
@@ -210,7 +210,7 @@ export function CipherDialog({
             onChange={(e) => setText(e.target.value)}
             placeholder={t.write}
           />
-          <div className="character-count mt-1 text-end font-mono text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="character-count mt-1 text-end font-mono text-xs text-ink-muted">
             {text.length} / {limit}
           </div>
           {info.keyLabel && (
@@ -236,7 +236,7 @@ export function CipherDialog({
                   : t.encrypt}
           </PrimaryButton>
           <label htmlFor="cipher-result">{t.result}</label>
-          <div className="cipher-result relative [&_textarea]:pe-14 [&_button]:absolute [&_button]:end-2 [&_button]:top-2 [&_button]:grid [&_button]:size-10 [&_button]:place-items-center [&_button]:rounded-full [&_button]:border [&_button]:border-neutral-200 [&_button]:bg-white dark:[&_button]:bg-neutral-700 dark:[&_button]:border-neutral-600">
+          <div className="cipher-result relative [&_textarea]:pe-14 [&_button]:absolute [&_button]:end-2 [&_button]:top-2 [&_button]:grid [&_button]:size-10 [&_button]:place-items-center [&_button]:rounded-full [&_button]:border [&_button]:border-border-copy-action [&_button]:bg-surface-copy-action">
             <textarea
               id="cipher-result"
               readOnly

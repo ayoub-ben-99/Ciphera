@@ -82,7 +82,7 @@ export function CipherTool() {
           description={t.cipherDesc}
         />
         <section>
-          <div className="collection-heading reveal mb-6 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end [&_h2]:text-xl [&_h2]:font-semibold [&_p]:text-sm [&_p]:text-neutral-500 dark:[&_p]:text-neutral-400">
+          <div className="collection-heading reveal mb-6 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end [&_h2]:text-xl [&_h2]:font-semibold [&_p]:text-sm [&_p]:text-ink-muted">
             <div>
               <h2>{t.collection}</h2>
               <p>{t.collectionDesc}</p>
@@ -101,7 +101,7 @@ export function CipherTool() {
                 type="button"
                 onClick={() => setShowFavorites(!showFavorites)}
                 aria-pressed={showFavorites}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-white ${showFavorites ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900" : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700"}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast ${showFavorites ? "bg-contrast text-surface" : "bg-surface-muted text-ink-control-strong hover:bg-border"}`}
               >
                 <Icon name="heart" />
                 {t.favorites}
@@ -113,7 +113,7 @@ export function CipherTool() {
             {visibleCiphers.map((c) => (
               <article key={c.id} className="relative">
                 <button
-                  className={`cipher-card group relative flex w-full min-h-[240px] flex-col items-start overflow-hidden rounded-[20px] border bg-white dark:bg-neutral-900 text-start text-neutral-800 dark:text-neutral-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[275px] ${selected?.id === c.id ? "border-neutral-700 ring-2 ring-inset ring-neutral-800" : "border-neutral-200 dark:border-neutral-700"}`}
+                  className={`cipher-card group relative flex w-full min-h-[240px] flex-col items-start overflow-hidden rounded-[20px] border bg-surface text-start text-ink-main shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[275px] ${selected?.id === c.id ? "border-ink-control ring-2 ring-inset ring-ink-main" : "border-border"}`}
                   onClick={() => setSelected(c)}
                   onPointerEnter={(e) => {
                     if (
@@ -140,9 +140,9 @@ export function CipherTool() {
                   }}
                   aria-pressed={selected?.id === c.id}
                 >
-                  <div className="card-visual relative flex h-[110px] w-full items-center justify-center overflow-hidden bg-[#f0f0f0] dark:bg-neutral-800 text-[#555555] dark:text-neutral-300 sm:h-[130px]">
+                  <div className="card-visual relative flex h-[110px] w-full items-center justify-center overflow-hidden bg-surface-art-card text-ink-art sm:h-[130px]">
                     <CipherArtwork id={c.id} />
-                    <span className="card-type absolute start-3 top-3 z-10 rounded-full bg-white/90 dark:bg-neutral-800/90 px-2.5 py-1 text-[11px] text-neutral-600 dark:text-neutral-300">
+                    <span className="card-type absolute start-3 top-3 z-10 rounded-full bg-surface-control/90 px-2.5 py-1 text-[11px] text-ink-secondary">
                       {t[c.kind]}
                     </span>
                   </div>
@@ -152,10 +152,10 @@ export function CipherTool() {
                   >
                     {c.name}
                   </span>
-                  <span className="card-year mx-4 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                  <span className="card-year mx-4 mt-1 text-xs text-ink-muted">
                     {cipherTranslations[c.id].year}
                   </span>
-                  <span className="card-link mx-4 mt-auto flex items-center gap-2 pt-4 pb-5 text-xs font-semibold text-neutral-900 dark:text-neutral-100 rtl:[&_svg]:scale-x-[-1]">
+                  <span className="card-link mx-4 mt-auto flex items-center gap-2 pt-4 pb-5 text-xs font-semibold text-contrast-soft rtl:[&_svg]:scale-x-[-1]">
                     {t.explore} <Icon name="arrow" />
                   </span>
                 </button>
@@ -173,7 +173,7 @@ export function CipherTool() {
                   title={
                     favorites.includes(c.id) ? t.removeFavorite : t.addFavorite
                   }
-                  className={`absolute end-3 top-3 z-10 grid size-10 place-items-center rounded-full shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-white ${favorites.includes(c.id) ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 [&_svg]:fill-current" : "bg-white/90 dark:bg-neutral-800/90 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700"}`}
+                  className={`absolute end-3 top-3 z-10 grid size-10 place-items-center rounded-full shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast ${favorites.includes(c.id) ? "bg-contrast text-surface [&_svg]:fill-current" : "bg-surface-control/90 text-ink-control-strong hover:bg-border"}`}
                 >
                   <Icon name="heart" />
                 </button>
@@ -182,7 +182,7 @@ export function CipherTool() {
           </div>
           {visibleCiphers.length === 0 && (
             <p
-              className="rounded-2xl bg-neutral-100 dark:bg-neutral-900 p-8 text-center text-sm text-neutral-600 dark:text-neutral-300"
+              className="rounded-2xl bg-surface-empty p-8 text-center text-sm text-ink-secondary"
               role="status"
             >
               {t.emptyFavorites}
