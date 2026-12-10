@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/athar-cover.svg" alt="Ciphera: privacy tools, made simple" width="100%" />
+  <img src="./public/athar-cover.svg" alt="Ciphera: privacy tools, made simple" width="100%" />
   <h1>Ciphera</h1>
   <p><strong>Generate stronger passwords. Explore the art of ciphers.</strong></p>
   <p>A bilingual, browser-based workspace for privacy tools and cryptography education.</p>
