@@ -109,7 +109,7 @@ export function CipherTool() {
               </button>
             </div>
           </div>
-          <div className="cipher-grid grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
+          <div className="cipher-grid grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {visibleCiphers.map((c) => (
               <article key={c.id} className="relative">
                 <button
@@ -173,9 +173,9 @@ export function CipherTool() {
                   title={
                     favorites.includes(c.id) ? t.removeFavorite : t.addFavorite
                   }
-                  className={`absolute end-3 top-3 z-10 grid size-10 place-items-center rounded-full shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast ${favorites.includes(c.id) ? "bg-contrast text-surface [&_svg]:fill-current" : "bg-surface-control/90 text-ink-control-strong hover:bg-border"}`}
+                  className={`absolute end-3 top-3 z-10 grid size-10 place-items-center rounded-full shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast ${favorites.includes(c.id) ? "bg-contrast text-surface" : "bg-surface-control/90 text-ink-control-strong hover:bg-border"}`}
                 >
-                  <Icon name="heart" />
+                  <Icon name={favorites.includes(c.id) ? "heart-fill" : "heart"} />
                 </button>
               </article>
             ))}

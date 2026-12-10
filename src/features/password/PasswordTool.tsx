@@ -326,28 +326,24 @@ export function PasswordTool() {
                     className="option-check ms-auto grid size-6 shrink-0 place-items-center rounded-full bg-border text-transparent transition-colors group-has-checked:bg-contrast group-has-checked:text-surface motion-reduce:transition-none [&_svg]:w-3.5"
                     aria-hidden="true"
                   >
-                    <svg viewBox="0 0 16 16" fill="none">
-                      <path
-                        d="m3 8 3 3 7-7"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <Icon name="check" />
                   </span>
                 </label>
               ))}
             </div>
-            <PrimaryButton onClick={generate}>
+            <PrimaryButton
+              onClick={generate}
+              endAdornment={
+                <span
+                  className="button-arrow absolute end-5 flex rtl:[&_svg]:scale-x-[-1]"
+                  aria-hidden="true"
+                >
+                  <Icon name="arrow" />
+                </span>
+              }
+            >
               <Icon name="refresh" />
               {t.generate}
-              <span
-                className="button-arrow absolute end-5 flex rtl:[&_svg]:scale-x-[-1]"
-                aria-hidden="true"
-              >
-                <Icon name="arrow" />
-              </span>
             </PrimaryButton>
             <StatusMessage>{notice ? t[notice] : ""}</StatusMessage>
           </section>
