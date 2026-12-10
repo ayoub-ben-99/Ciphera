@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { scrambleText } from "./motion";
+import { scrambleText } from "@/lib/motion";
 
 /** Accessible static label with a decorative scramble layer. */
 export function AnimatedText({

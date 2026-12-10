@@ -68,7 +68,10 @@ export function SegmentedControl({
     }
   }
 
+  const itemLabels = items.map((item) => item.label).join("\u0000");
+
   useLayoutEffect(() => {
+    const indicator = indicatorRef.current;
     const container = containerRef.current;
     if (!container) return;
     const current = container.querySelector<HTMLElement>(
@@ -98,9 +101,9 @@ export function SegmentedControl({
       observer.observe(child);
     return () => {
       observer.disconnect();
-      if (indicatorRef.current) gsap.killTweensOf(indicatorRef.current);
+      if (indicator) gsap.killTweensOf(indicator);
     };
-  }, [value, items.map((item) => item.label).join("\u0000")]);
+  }, [value, itemLabels]);
 
   function handleLink(event: React.MouseEvent<HTMLAnchorElement>, item: Item) {
     if (

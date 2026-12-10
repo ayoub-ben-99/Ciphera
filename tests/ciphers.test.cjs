@@ -7,7 +7,7 @@ const ts = require("typescript");
 
 // Compile the browser registry in memory so the tests work on Node 20 without
 // a separate build step or TypeScript runtime dependency.
-const source = readFileSync("src/app/tools/ciphers.ts", "utf8");
+const source = readFileSync("src/features/ciphers/ciphers.ts", "utf8");
 const javascript = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
