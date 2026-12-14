@@ -12,7 +12,6 @@ import {
   RiLockLine,
   RiMoonLine,
   RiRefreshLine,
-  RiShieldCheckLine,
   RiSunLine,
 } from "@remixicon/react";
 
@@ -30,7 +29,6 @@ const icons = {
   lock: RiLockLine,
   moon: RiMoonLine,
   refresh: RiRefreshLine,
-  shield: RiShieldCheckLine,
   sun: RiSunLine,
 } as const;
 
