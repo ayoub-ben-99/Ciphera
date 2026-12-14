@@ -15,6 +15,9 @@ type Props = {
   className?: string;
 };
 
+const SLIDE_DURATION = 0.28;
+const SLIDE_EASE = "power2.inOut";
+
 /** Shared animated indicator for navigation and in-page segmented controls. */
 export function SegmentedControl({
   items,
@@ -26,10 +29,12 @@ export function SegmentedControl({
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
+  const previousActiveRef = useRef<HTMLElement | null>(null);
   const initialized = useRef(false);
   const router = useRouter();
 
-  function moveTo(
+  /** Slide the indicator so it sits under `element`. */
+  function moveIndicator(
     element: HTMLElement,
     animate: boolean,
     onComplete?: () => void,
@@ -56,13 +61,60 @@ export function SegmentedControl({
     ) {
       gsap.to(indicator, {
         ...target,
-        duration: 0.28,
-        ease: "power2.inOut",
+        duration: SLIDE_DURATION,
+        ease: SLIDE_EASE,
         onComplete,
       });
     } else {
       gsap.set(indicator, target);
       onComplete?.();
+    }
+  }
+
+  /**
+   * Glide the label colors from one active state to another, in step with the
+   * indicator, so text never sits on a same-colored pill or background.
+   * When `persist` is false the inline colors are cleared afterwards so the
+   * theme tokens (and theme switches) stay in charge.
+   */
+  function syncLabelColors(
+    from: HTMLElement | null,
+    to: HTMLElement,
+    animate: boolean,
+    persist = false,
+  ) {
+    const container = containerRef.current;
+    if (!container) return;
+    const segments = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-segment]"),
+    );
+    // `text-surface` resolves to --surface; inactive labels inherit the
+    // container color (text-ink-main).
+    const surfaceColor = getComputedStyle(document.documentElement)
+      .getPropertyValue("--surface")
+      .trim();
+    const defaultColor = getComputedStyle(container).color;
+    const colorOf = (active: boolean) => (active ? surfaceColor : defaultColor);
+    const tweening =
+      animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gsap.killTweensOf(segments);
+    for (const segment of segments) {
+      const fromColor = colorOf(segment === from);
+      const toColor = colorOf(segment === to);
+      if (tweening && fromColor !== toColor) {
+        gsap.fromTo(
+          segment,
+          { color: fromColor },
+          {
+            color: toColor,
+            duration: SLIDE_DURATION,
+            ease: SLIDE_EASE,
+            ...(persist ? {} : { clearProps: "color" }),
+          },
+        );
+      } else {
+        gsap.set(segment, { clearProps: "color" });
+      }
     }
   }
 
@@ -76,7 +128,9 @@ export function SegmentedControl({
       '[data-active="true"]',
     );
     if (!current) return;
-    moveTo(current, initialized.current);
+    moveIndicator(current, initialized.current);
+    syncLabelColors(previousActiveRef.current, current, initialized.current);
+    previousActiveRef.current = current;
     initialized.current = true;
     const getSizes = () =>
       [container, ...container.querySelectorAll<HTMLElement>("[data-segment]")]
@@ -90,7 +144,8 @@ export function SegmentedControl({
       const active = container.querySelector<HTMLElement>(
         '[data-active="true"]',
       );
-      if (active) moveTo(active, false);
+      // A resize only repositions the indicator; label colors follow `value`.
+      if (active) moveIndicator(active, false);
     });
     observer.observe(container);
     for (const child of container.querySelectorAll<HTMLElement>(
@@ -100,6 +155,7 @@ export function SegmentedControl({
     return () => {
       observer.disconnect();
       if (indicator) gsap.killTweensOf(indicator);
+      gsap.killTweensOf(container.querySelectorAll("[data-segment]"));
     };
   }, [value, itemLabels]);
 
@@ -116,11 +172,14 @@ export function SegmentedControl({
     )
       return;
     event.preventDefault();
-    moveTo(event.currentTarget, true, () => router.push(item.href!));
+    // Glide the indicator and the label colors together toward the clicked
+    // item, then navigate. The colors persist until the page swaps.
+    moveIndicator(event.currentTarget, true, () => router.push(item.href!));
+    syncLabelColors(previousActiveRef.current, event.currentTarget, true, true);
   }
 
   const itemClass =
-    "relative z-10 flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none";
+    "relative z-10 flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast disabled:cursor-not-allowed disabled:opacity-40";
   return (
     <div
       ref={containerRef}
