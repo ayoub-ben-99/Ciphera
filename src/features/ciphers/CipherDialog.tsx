@@ -9,6 +9,7 @@ import { SegmentedControl } from "@/components/SegmentedControl";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { StatusMessage } from "@/components/StatusMessage";
 import { copyText } from "@/lib/clipboard";
+import { animateInteraction } from "@/lib/motion";
 import type { CipherText, UIStrings } from "@/i18n/LocaleProvider";
 
 export function CipherDialog({
@@ -16,11 +17,15 @@ export function CipherDialog({
   info,
   t,
   onClose,
+  isFavorite,
+  onToggleFavorite,
 }: {
   selected: Cipher;
   info: CipherText;
   t: UIStrings;
   onClose: () => void;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -132,14 +137,31 @@ export function CipherDialog({
             {selected.name}
           </h2>
         </div>
-        <button
-          className="modal-close grid size-[42px] shrink-0 place-items-center rounded-full border border-border bg-surface transition hover:bg-surface-muted"
-          onClick={() => dialogRef.current?.close()}
-          aria-label={t.close}
-          autoFocus
-        >
-          <Icon name="close" />
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={(event) => {
+              onToggleFavorite();
+              animateInteraction(event.currentTarget.querySelector("svg"), {
+                rotate: -12,
+              });
+            }}
+            aria-pressed={isFavorite}
+            aria-label={isFavorite ? t.removeFavorite : t.addFavorite}
+            title={isFavorite ? t.removeFavorite : t.addFavorite}
+            className={`grid size-[42px] place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast ${isFavorite ? "text-contrast" : "text-ink-control-strong hover:text-contrast"}`}
+          >
+            <Icon name={isFavorite ? "heart-fill" : "heart"} />
+          </button>
+          <button
+            className="modal-close grid size-[42px] shrink-0 place-items-center rounded-full border border-border bg-surface transition hover:bg-surface-muted"
+            onClick={() => dialogRef.current?.close()}
+            aria-label={t.close}
+            autoFocus
+          >
+            <Icon name="close" />
+          </button>
+        </div>
       </div>
       <div className="cipher-detail grid md:grid-cols-2">
         <div className="detail-story bg-surface-story p-6 md:border-e md:border-border sm:p-7 [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-ink-secondary [&>h3]:text-sm [&>h3]:font-semibold [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:mb-2 [&_li]:text-sm [&_li]:leading-relaxed [&_li]:text-ink-secondary">

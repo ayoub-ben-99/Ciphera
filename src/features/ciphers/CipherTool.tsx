@@ -173,7 +173,7 @@ export function CipherTool() {
                   title={
                     favorites.includes(c.id) ? t.removeFavorite : t.addFavorite
                   }
-                  className={`absolute end-3 top-3 z-10 grid size-10 place-items-center rounded-full shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast ${favorites.includes(c.id) ? "bg-contrast text-surface" : "bg-surface-control/90 text-ink-control-strong hover:bg-border"}`}
+                  className={`absolute end-3 top-3 z-10 grid size-10 place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contrast ${favorites.includes(c.id) ? "text-contrast" : "text-ink-control-strong hover:text-contrast"}`}
                 >
                   <Icon name={favorites.includes(c.id) ? "heart-fill" : "heart"} />
                 </button>
@@ -194,6 +194,8 @@ export function CipherTool() {
               info={info}
               t={t}
               onClose={() => setSelected(null)}
+              isFavorite={favorites.includes(selected.id)}
+              onToggleFavorite={() => toggleFavorite(selected.id)}
             />
           )}
         </section>
