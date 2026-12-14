@@ -160,10 +160,6 @@ export function PasswordTool() {
                 </span>
                 <h2>{t.generated}</h2>
               </div>
-              <div className="secure-badge inline-flex items-center gap-1.5 rounded-full bg-surface-badge px-3 py-2 text-[11px] font-semibold text-ink-badge max-sm:[&_span]:hidden">
-                <Icon name="shield" />
-                <span>{t.localOnly}</span>
-              </div>
             </div>
             <div className="password-output relative mb-7 rounded-[18px] border border-border-output bg-surface-output p-5">
               <div className="output-label flex items-center gap-2 text-xs text-ink-muted">
@@ -208,7 +204,7 @@ export function PasswordTool() {
                     className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full bg-surface px-3 text-xs font-semibold text-ink-control transition-colors hover:bg-border disabled:opacity-40 motion-reduce:transition-none sm:size-[42px] sm:bg-transparent sm:p-0"
                   >
                     <Icon name={revealed ? "eye-off" : "eye"} />
-                    <span className="sm:sr-only">
+                    <span className="sr-only">
                       {revealed ? t.hidePassword : t.showPassword}
                     </span>
                   </button>
@@ -250,7 +246,22 @@ export function PasswordTool() {
                 </strong>
               </div>
             </div>
-            <div className="length-heading flex items-center justify-between text-[13px] font-semibold">
+            <PrimaryButton
+              onClick={generate}
+              endAdornment={
+                <span
+                  className="button-arrow absolute end-5 flex rtl:[&_svg]:scale-x-[-1]"
+                  aria-hidden="true"
+                >
+                  <Icon name="arrow" />
+                </span>
+              }
+            >
+              <Icon name="refresh" />
+              {t.generate}
+            </PrimaryButton>
+            <StatusMessage>{notice ? t[notice] : ""}</StatusMessage>
+            <div className="length-heading mt-6 flex items-center justify-between text-[13px] font-semibold">
               <label htmlFor="length">{t.length}</label>
               <span className="length-value rounded-full bg-surface-muted px-3 py-1 text-xs font-normal text-ink-muted [&_strong]:text-base [&_strong]:text-ink-main">
                 <strong>{length}</strong> {t.characters}
@@ -331,21 +342,6 @@ export function PasswordTool() {
                 </label>
               ))}
             </div>
-            <PrimaryButton
-              onClick={generate}
-              endAdornment={
-                <span
-                  className="button-arrow absolute end-5 flex rtl:[&_svg]:scale-x-[-1]"
-                  aria-hidden="true"
-                >
-                  <Icon name="arrow" />
-                </span>
-              }
-            >
-              <Icon name="refresh" />
-              {t.generate}
-            </PrimaryButton>
-            <StatusMessage>{notice ? t[notice] : ""}</StatusMessage>
           </section>
         </div>
       </div>
